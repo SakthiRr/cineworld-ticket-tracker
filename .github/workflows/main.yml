@@ -19,5 +19,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install packages
+        run: pip install -r requirements.txt
+
       - name: Run Cineworld tracker
         run: python main.py
+        
