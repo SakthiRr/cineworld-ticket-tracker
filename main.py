@@ -1,13 +1,11 @@
-
 from datetime import datetime, timezone
+from cineworld import test_cineworld_connection
 
 def main():
-    now = datetime.now(timezone.utc)
+    print("CINEWORLD AUTOMATIC TRACKER")
+    print("Run time:", datetime.now(timezone.utc).isoformat())
 
-    print("CINEWORLD TICKET TRACKER")
-    print("Python execution successful!")
-    print(f"Run time (UTC): {now.isoformat()}")
-    print("Project: cineworld-ticket-tracker")
+    test_cineworld_connection()
 
 if __name__ == "__main__":
     main()
