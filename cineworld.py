@@ -14,6 +14,8 @@ def test_cineworld_connection():
 
         print("CINEWORLD CONNECTION TEST")
         print("HTTP Status:", response.status_code)
+        print("Final URL:", response.url)
+        print("Response preview:", response.text[:500])
 
         if response.status_code == 200:
             print("Website connection successful!")
