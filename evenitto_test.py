@@ -13,16 +13,28 @@ def test_evenitto_page():
 
     html = response.text
 
-    matches = list(re.finditer(r'"name"\s*:\s*"King"', html))
-
     print("STATUS:", response.status_code)
-    print("EXACT KING ENTRIES:", len(matches))
 
-    for number, match in enumerate(matches, 1):
-        start = max(0, match.start() - 1500)
-        end = min(len(html), match.end() + 3000)
+    # Find the screening summary
+    for phrase in ["527 screenings", "283 screenings", "48 cinemas"]:
+        position = html.find(phrase)
 
-        print(f"\n========== KING ENTRY {number} ==========")
+        print("\nSEARCH:", phrase)
+        print("FOUND:", position)
+
+        if position >= 0:
+            print(html[max(0, position - 1500):position + 2500])
+
+    # Inspect Next.js embedded data markers
+    markers = list(re.finditer(r"__next_f", html))
+
+    print("\nNEXT.JS MARKERS:", len(markers))
+
+    for i, marker in enumerate(markers, 1):
+        start = max(0, marker.start() - 200)
+        end = min(len(html), marker.start() + 5000)
+
+        print(f"\n--- MARKER {i} ---")
         print(html[start:end])
 
 
