@@ -23,10 +23,10 @@ class SeatParser(HTMLParser):
         if tag == "svg" and "v-seat-picker-seat" in classes:
             label = attrs.get("aria-label", "")
 
-            if "--available" in classes:
-                status = "available"
-            elif "--unavailable" in classes:
-                status = "unavailable"
+            if "v-seat-picker-seat--available" in classes:
+    status = "available"
+            elif "v-seat-picker-seat--unavailable" in classes:
+    status = "unavailable"
             else:
                 status = "unknown"
 
