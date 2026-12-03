@@ -1,14 +1,19 @@
+
 import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://evenitto.com/gb/en/movies/king"
 
-TESTS = [
-    ("original", {"city": "london"}),
-    ("date", {"city": "london", "date": "2026-12-25"}),
-    ("day", {"city": "london", "day": "2026-12-25"}),
-    ("from", {"city": "london", "from": "2026-12-25"}),
+CITIES = [
+    "london",
+    "birmingham",
+    "ruislip",
+    "feltham",
+    "edinburgh",
+    "belfast",
 ]
+
+DATE = "2026-12-25"
 
 
 def main():
@@ -17,10 +22,13 @@ def main():
         "User-Agent": "Mozilla/5.0"
     })
 
-    for test_name, params in TESTS:
+    for city in CITIES:
         response = session.get(
             BASE_URL,
-            params=params,
+            params={
+                "city": city,
+                "day": DATE
+            },
             timeout=30
         )
 
@@ -37,19 +45,26 @@ def main():
         venues = soup.select('[data-cy="event-dates-venue"]')
         slots = soup.select('[data-cy="event-dates-slot"]')
 
-        print("\nTEST:", test_name)
-        print("URL:", response.url)
+        cineworld_count = sum(
+            "cineworld" in venue.get_text(" ", strip=True).lower()
+            for venue in venues
+        )
+
+        print("\nCITY:", city)
         print("STATUS:", response.status_code)
         print(
-            "SELECTED DATE:",
-            selected_day.get("aria-label") if selected_day else "Not found"
+            "SELECTED CITY:",
+            selected_city.get_text(" ", strip=True)
+            if selected_city else "Not found"
         )
         print(
-            "SELECTED CITY:",
-            selected_city.get_text(" ", strip=True) if selected_city else "Not found"
+            "SELECTED DATE:",
+            selected_day.get("aria-label")
+            if selected_day else "Not found"
         )
-        print("VENUES ON PAGE:", len(venues))
-        print("SHOWTIMES ON PAGE:", len(slots))
+        print("VENUES:", len(venues))
+        print("CINEWORLD VENUES:", cineworld_count)
+        print("SHOWTIMES:", len(slots))
 
 
 if __name__ == "__main__":
