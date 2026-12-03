@@ -10,20 +10,14 @@ SEAT_PAGE = (
 )
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
     "Referer": "https://evenitto.com/",
-    "Accept": "text/html,application/xhtml+xml,*/*",
 }
 
 
 def main():
-    print("=" * 55)
-    print("CINEWORLD SEAT API MODULE INVESTIGATION")
-    print("SHOWTIME: 118-70727")
-    print("=" * 55)
+    print("CINEWORLD SEAT API INVESTIGATION")
 
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -34,57 +28,40 @@ def main():
         print("PAGE SIZE:", len(response.text))
 
         if response.status_code != 200:
-            print("PAGE BLOCKED OR UNAVAILABLE.")
-            print("STOPPING WITHOUT GUESSING AN API URL.")
+            print("PAGE BLOCKED. STOPPING.")
             return
 
         soup = BeautifulSoup(response.text, "html.parser")
         scripts = []
 
         for tag in soup.find_all("script", src=True):
-            src = urljoin(SEAT_PAGE, tag["src"])
-            if ".js" in src and src not in scripts:
-                scripts.append(src)
+            url = urljoin(SEAT_PAGE, tag["src"])
+            if ".js" in url and url not in scripts:
+                scripts.append(url)
 
-        print("JAVASCRIPT FILES FOUND:", len(scripts))
+        print("JAVASCRIPT FILES:", len(scripts))
 
-        if not scripts:
-            print("No JavaScript files found.")
-            return
-
-        total_downloaded = 0
+        downloaded = 0
         module_hits = 0
         api_hits = 0
 
-        for index, script_url in enumerate(scripts, 1):
+        for index, url in enumerate(scripts, 1):
             try:
-                js_response = session.get(
-                    script_url,
-                    timeout=25
-                )
+                result = session.get(url, timeout=25)
 
-                if js_response.status_code != 200:
-                    print(
-                        f"[{index}/{len(scripts)}] "
-                        f"HTTP {js_response.status_code}"
-                    )
+                if result.status_code != 200:
+                    print(f"[{index}] HTTP {result.status_code}")
                     continue
 
-                source = js_response.text
-                total_downloaded += 1
-                filename = script_url.split("/")[-1].split("?")[0]
+                downloaded += 1
+                source = result.text
+                filename = url.split("/")[-1].split("?")[0]
 
-                # Find references and possible definitions
-                # of module 113180.
-                matches = list(
-                    re.finditer(r"113180", source)
-                )
+                matches = list(re.finditer("113180", source))
 
                 if matches:
                     module_hits += 1
-                    print("\n" + "=" * 55)
-                    print("MODULE 113180 FOUND IN:", filename)
-                    print("MATCH COUNT:", len(matches))
+                    print("\nMODULE 113180 FOUND:", filename)
 
                     for match in matches[:8]:
                         start = max(0, match.start() - 700)
@@ -92,20 +69,17 @@ def main():
                         print("\n--- MODULE CONTEXT ---")
                         print(source[start:end])
 
-                # Search for actual API method definitions
-                # or route strings.
-                terms = [
+                for term in [
                     "getForShowtime",
                     "getForOrder",
                     "seating/availability",
                     "seating.availability",
-                ]
-
-                for term in terms:
+                ]:
                     position = 0
 
                     while True:
                         position = source.find(term, position)
+
                         if position == -1:
                             break
 
@@ -121,17 +95,17 @@ def main():
                         position += len(term)
 
             except requests.RequestException as error:
-                print("DOWNLOAD ERROR:", script_url)
-                print(str(error))
+                print("DOWNLOAD ERROR:", str(error))
 
-        print("\n" + "=" * 55)
-        print("INVESTIGATION SUMMARY")
-        print("JS FILES FOUND:", len(scripts))
-        print("JS FILES DOWNLOADED:", total_downloaded)
-        print("FILES WITH MODULE 113180:", module_hits)
-        print("API METHOD MATCHES:", api_hits)
+        print("\n===== SUMMARY =====")
+        print("FILES FOUND:", len(scripts))
+        print("FILES DOWNLOADED:", downloaded)
+        print("MODULE HITS:", module_hits)
+        print("API MATCHES:", api_hits)
         print("INVESTIGATION COMPLETE")
-        print("=" * 55)
+
+    except requests.RequestException as error:
+        print("PAGE REQUEST ERROR:", str(error))
 
 
 if __name__ == "__main__":
