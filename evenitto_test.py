@@ -1,22 +1,31 @@
 import requests
 from html.parser import HTMLParser
 
+URL = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
 
-URL = "https://evenitto.com/gb/en/movies/king?city=london"
 
-
-class VenueParser(HTMLParser):
+class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.venues = set()
+        self.links = []
+        self.current_link = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             attrs = dict(attrs)
-            href = attrs.get("href", "")
+            self.current_link = {
+                "url": attrs.get("href", ""),
+                "text": ""
+            }
 
-            if "/gb/en/venues/" in href:
-                self.venues.add(href)
+    def handle_data(self, data):
+        if self.current_link:
+            self.current_link["text"] += data.strip() + " "
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current_link:
+            self.links.append(self.current_link)
+            self.current_link = None
 
 
 def test_evenitto_page():
@@ -27,14 +36,20 @@ def test_evenitto_page():
     )
 
     print("STATUS:", response.status_code)
+    print("PAGE SIZE:", len(response.text))
 
-    parser = VenueParser()
+    parser = LinkParser()
     parser.feed(response.text)
 
-    print("LONDON VENUE LINKS:", len(parser.venues))
+    print("\nRELEVANT LINKS:")
 
-    for venue in sorted(parser.venues):
-        print("https://evenitto.com" + venue)
+    for link in parser.links:
+        text = link["text"].strip()
+        url = link["url"]
+
+        if any(word in (text + url).lower()
+               for word in ["king", "book", "ticket", "screening", "show"]):
+            print(text, "->", url)
 
 
 if __name__ == "__main__":
