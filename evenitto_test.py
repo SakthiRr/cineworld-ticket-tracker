@@ -10,13 +10,22 @@ MOVIE_URL = BASE + "/gb/en/movies/king"
 
 
 def decode_destination(html):
-    match = re.search(r'var d="([0-9a-f]+)"', html)
+    match = re.search(
+        r'var d="([0-9a-f]+)",k=\((\d+)\*(\d+)\+(\d+)\)%256',
+        html
+    )
 
     if not match:
+        print("Could not find the expected challenge pattern.")
+        print("RESPONSE PREVIEW:", html[:1000])
         return None
 
     encrypted = match.group(1)
-    key = (101 * 111 + 87) % 256
+    a = int(match.group(2))
+    b = int(match.group(3))
+    c = int(match.group(4))
+
+    key = (a * b + c) % 256
 
     decoded = bytearray()
 
@@ -25,7 +34,15 @@ def decode_destination(html):
         value ^= (key + i * 7) % 256
         decoded.append(value)
 
-    return decoded.decode("utf-8")
+    print("EXTRACTED KEY:", key)
+    print("DECODED BYTE PREVIEW:", bytes(decoded[:30]))
+
+    try:
+        return decoded.decode("utf-8")
+    except UnicodeDecodeError:
+        print("UTF-8 decoding failed.")
+        print("DECODED HEX:", decoded.hex())
+        return None
 
 
 def main():
@@ -46,7 +63,6 @@ def main():
     print("MOVIE PAGE STATUS:", page.status_code)
 
     soup = BeautifulSoup(page.text, "html.parser")
-
     target = None
 
     for venue in soup.select('[data-cy="event-dates-venue"]'):
@@ -67,25 +83,21 @@ def main():
         print("ERROR: Screening link not found")
         return
 
-    print("\nREQUESTING EVENITTO LINK")
-
     result = session.get(
         target,
         allow_redirects=False,
         timeout=30
     )
 
-    print("EVENITTO STATUS:", result.status_code)
+    print("CHALLENGE STATUS:", result.status_code)
 
     destination = decode_destination(result.text)
 
     if destination:
-        print("\nDECODE SUCCESSFUL")
-        print("CINEWORLD DESTINATION:")
+        print("\nDECODED DESTINATION:")
         print(destination)
     else:
-        print("\nDECODE FAILED")
-        print("Expected encoded destination was not found.")
+        print("\nDESTINATION NOT DECODED")
 
     print("\nDIAGNOSTIC COMPLETE")
 
