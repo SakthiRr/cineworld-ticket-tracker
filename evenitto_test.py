@@ -5,16 +5,6 @@ from urllib.parse import urljoin
 
 BASE = "https://evenitto.com"
 
-KEYWORDS = [
-    "api/out",
-    "ticketHref",
-    "window.open",
-    "location.href",
-    "location.assign",
-    "redirect"
-]
-
-
 def main():
     response = requests.get(
         BASE + "/gb/en/movies/king",
@@ -23,60 +13,62 @@ def main():
         timeout=30
     )
 
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    keywords = [
+        "/api/out/",
+        "api/out",
+        "ticketHref",
+        "eps-slot",
+        "noopener",
+        "nofollow"
+    ]
+
     print("PAGE STATUS:", response.status_code)
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    scripts = soup.find_all("script", src=True)
-
-    print("JAVASCRIPT FILES:", len(scripts))
-
-    session = requests.Session()
-    session.headers.update({"User-Agent": "Mozilla/5.0"})
-
-    matches = 0
-
-    for script in scripts:
+    for script in soup.find_all("script", src=True):
         script_url = urljoin(BASE, script["src"])
 
         try:
-            result = session.get(script_url, timeout=30)
+            js = requests.get(
+                script_url,
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=30
+            ).text
 
-            if result.status_code != 200:
-                continue
+            found = []
 
-            content = result.text
-
-            found = [
-                word for word in KEYWORDS
-                if word.lower() in content.lower()
-            ]
+            for keyword in keywords:
+                if keyword.lower() in js.lower():
+                    found.append(keyword)
 
             if not found:
                 continue
 
-            matches += 1
-
             print("\n" + "=" * 60)
             print("FILE:", script_url)
-            print("STATUS:", result.status_code)
-            print("MATCHES:", ", ".join(found))
+            print("MATCHES:", found)
 
-            for word in found:
-                position = content.lower().find(word.lower())
+            for keyword in found:
+                start = 0
+                count = 0
 
-                print("\nCONTEXT:", word)
-                print(
-                    content[
-                        max(0, position - 400):
-                        position + 1200
-                    ]
-                )
+                while count < 3:
+                    pos = js.lower().find(keyword.lower(), start)
 
-        except requests.RequestException as error:
-            print("DOWNLOAD ERROR:", script_url, error)
+                    if pos == -1:
+                        break
 
-    print("\nMATCHING JAVASCRIPT FILES:", matches)
-    print("INSPECTION COMPLETE")
+                    print("\nKEYWORD:", keyword)
+                    print(js[max(0, pos-700):pos+1800])
+
+                    start = pos + len(keyword)
+                    count += 1
+
+        except Exception as error:
+            print("ERROR:", error)
+
+    print("\nSEARCH COMPLETE")
 
 
 if __name__ == "__main__":
