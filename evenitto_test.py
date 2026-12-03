@@ -1,91 +1,45 @@
 
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime
 
-BASE_URL = "https://evenitto.com/gb/en/movies/king"
+URL = "https://evenitto.com/gb/en/movies/king?city=london"
 
-CITIES = [
-    "london",
-    "birmingham",
-    "ruislip",
-    "feltham",
-    "edinburgh",
-    "belfast",
-]
+response = requests.get(
+    URL,
+    headers={"User-Agent": "Mozilla/5.0"},
+    timeout=30
+)
 
-DATE = "2026-12-24"
+print("HTTP STATUS:", response.status_code)
 
+if response.status_code != 200:
+    print("Could not load Evenitto.")
+    raise SystemExit
 
-def main():
-    expected_date = datetime.strptime(DATE, "%Y-%m-%d")
-    expected_label = expected_date.strftime("%A %d %B").replace(" 0", " ")
+soup = BeautifulSoup(response.text, "html.parser")
 
-    session = requests.Session()
-    session.headers.update({
-        "User-Agent": "Mozilla/5.0"
-    })
+print("\n--- CITY SELECTORS ---")
 
-    print("KING - DATE VERIFIED CINEWORLD LISTINGS")
-    print("REQUESTED DATE:", expected_label)
+for element in soup.select('[data-cy="event-dates-place"]'):
+    print(
+        "TEXT:", element.get_text(" ", strip=True),
+        "| ARIA:", element.get("aria-label"),
+        "| ATTRIBUTES:", element.attrs
+    )
 
-    for city in CITIES:
-        response = session.get(
-            BASE_URL,
-            params={"city": city, "day": DATE},
-            timeout=30
-        )
+print("\n--- MORE CITIES BUTTONS ---")
 
-        print("\n" + "=" * 40)
-        print("CITY:", city)
-        print("STATUS:", response.status_code)
+for element in soup.select('[data-cy="event-dates-more-places"]'):
+    print(element)
 
-        if response.status_code != 200:
-            print("SKIPPED: Page request failed")
-            continue
+print("\n--- CITY-RELATED BUTTONS ---")
 
-        soup = BeautifulSoup(response.text, "html.parser")
+for element in soup.find_all("button"):
+    text = element.get_text(" ", strip=True)
+    if text and any(word in text.lower() for word in [
+        "more", "city", "london", "birmingham",
+        "edinburgh", "belfast", "ruislip"
+    ]):
+        print(text, "|", element.attrs)
 
-        selected_day = soup.select_one(
-            '[data-cy="event-dates-day"][aria-pressed="true"]'
-        )
-
-        if not selected_day:
-            print("SKIPPED: Selected date not found")
-            continue
-
-        actual_label = selected_day.get("aria-label", "").strip()
-
-        print("REQUESTED:", expected_label)
-        print("RETURNED:", actual_label)
-
-        if actual_label != expected_label:
-            print("SKIPPED: DATE MISMATCH")
-            continue
-
-        venues = soup.select('[data-cy="event-dates-venue"]')
-        cineworld_found = 0
-
-        for venue in venues:
-            venue_name = venue.get_text(" ", strip=True)
-
-            if "cineworld" not in venue_name.lower():
-                continue
-
-            cineworld_found += 1
-
-            print("\nCINEMA:", venue_name)
-
-            slots = venue.select('[data-cy="event-dates-slot"]')
-
-            for slot in slots:
-                print("-", slot.get_text(" ", strip=True))
-
-        if cineworld_found == 0:
-            print("NO CINEWORLD LISTINGS FOR THIS DATE")
-
-    print("\nDATE VERIFICATION COMPLETE")
-
-
-if __name__ == "__main__":
-    main()
+print("\nCITY DISCOVERY CHECK COMPLETE")
