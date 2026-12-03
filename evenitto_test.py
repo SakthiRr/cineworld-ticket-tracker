@@ -1,4 +1,3 @@
-
 import requests
 from bs4 import BeautifulSoup
 
@@ -17,23 +16,50 @@ def main():
 
     soup = BeautifulSoup(response.text, "html.parser")
 
-    venues = soup.select('[data-cy="event-dates-venue"]')
+    print("\nSEARCHING EMBEDDED PAGE DATA")
 
-    print("VENUES FOUND:", len(venues))
+    keywords = [
+        "api/out",
+        "cineworld.co.uk",
+        "order/showtimes",
+        "showtimes",
+        "bookingUrl",
+        "redirect"
+    ]
 
-    for venue in venues:
-        venue_text = venue.get_text(" ", strip=True)
+    matches = 0
 
-        if "cineworld" not in venue_text.lower():
+    for index, script in enumerate(soup.find_all("script"), 1):
+        content = script.string or script.get_text()
+
+        if not content:
             continue
 
-        print("\n" + "=" * 60)
-        print("CINEMA:", venue_text)
+        found = [
+            word for word in keywords
+            if word.lower() in content.lower()
+        ]
 
-        print("\nVENUE HTML:")
-        print(venue.prettify()[:12000])
+        if found:
+            matches += 1
 
-        break
+            print("\n" + "=" * 60)
+            print("SCRIPT:", index)
+            print("MATCHES:", ", ".join(found))
+            print("SCRIPT URL:", script.get("src", "INLINE SCRIPT"))
+
+            for word in found:
+                position = content.lower().find(word.lower())
+
+                print("\nCONTEXT FOR:", word)
+                print(content[max(0, position - 500):position + 1500])
+
+    print("\nTOTAL MATCHING SCRIPTS:", matches)
+
+    print("\nEXTERNAL JAVASCRIPT FILES")
+
+    for script in soup.find_all("script", src=True):
+        print(script.get("src"))
 
     print("\nINSPECTION COMPLETE")
 
