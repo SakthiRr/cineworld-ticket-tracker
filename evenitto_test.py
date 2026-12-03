@@ -17,43 +17,25 @@ def main():
 
     soup = BeautifulSoup(response.text, "html.parser")
 
-    slots = soup.select('[data-cy="event-dates-slot"]')
+    venues = soup.select('[data-cy="event-dates-venue"]')
 
-    print("SHOWTIME ELEMENTS:", len(slots))
+    print("VENUES FOUND:", len(venues))
 
-    for index, slot in enumerate(slots[:5], 1):
-        print("\n" + "=" * 50)
-        print("SHOWTIME:", index)
-        print("TEXT:", slot.get_text(" ", strip=True))
-        print("TAG:", slot.name)
-        print("ATTRIBUTES:", slot.attrs)
+    for venue in venues:
+        venue_text = venue.get_text(" ", strip=True)
 
-        if slot.name == "a":
-            print("DIRECT LINK:", slot.get("href"))
+        if "cineworld" not in venue_text.lower():
+            continue
 
-        parent = slot.parent
+        print("\n" + "=" * 60)
+        print("CINEMA:", venue_text)
 
-        for level in range(1, 4):
-            if not parent:
-                break
+        print("\nVENUE HTML:")
+        print(venue.prettify()[:12000])
 
-            print(f"\nPARENT LEVEL {level}:")
-            print("TAG:", parent.name)
-            print("ATTRIBUTES:", parent.attrs)
+        break
 
-            links = parent.find_all("a", href=True)
-
-            for link in links[:5]:
-                print(
-                    "LINK:",
-                    link.get_text(" ", strip=True),
-                    "=>",
-                    link.get("href")
-                )
-
-            parent = parent.parent
-
-    print("\nDIAGNOSTIC COMPLETE")
+    print("\nINSPECTION COMPLETE")
 
 
 if __name__ == "__main__":
