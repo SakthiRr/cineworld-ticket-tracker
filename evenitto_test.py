@@ -1,62 +1,56 @@
 
 from playwright.sync_api import sync_playwright
-import json
 
 SHOWTIME_ID = "118-70727"
 
-SEAT_URL = (
+URL = (
     f"https://web.cineworld.co.uk/order/showtimes/"
     f"{SHOWTIME_ID}/seats?utm_source=evenitto&utm_medium=referral"
 )
 
 
 def main():
-    print("CINEWORLD API RESPONSE INVESTIGATION")
+    print("CINEWORLD BROWSER NETWORK DIAGNOSTIC")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
 
-        def capture_response(response):
-            if "seat-availability" in response.url:
-                print("\n" + "=" * 55)
-                print("SEAT AVAILABILITY API FOUND")
-                print("STATUS:", response.status)
-                print("URL:", response.url)
+        def log_request(request):
+            if "api" in request.url.lower():
+                print("\nREQUEST:", request.method, request.url[:300])
 
-                try:
-                    data = response.json()
-                    print("\nAPI JSON RESPONSE:")
-                    print(json.dumps(data, indent=2)[:15000])
-                except Exception as error:
-                    print("JSON ERROR:", error)
-                    try:
-                        print(response.text()[:5000])
-                    except Exception:
-                        print("Could not read response body.")
+        def log_response(response):
+            if "api" in response.url.lower():
+                print("RESPONSE:", response.status, response.url[:300])
 
-                print("=" * 55)
-
-        page.on("response", capture_response)
+        page.on("request", log_request)
+        page.on("response", log_response)
 
         try:
-            page.goto(
-                SEAT_URL,
+            response = page.goto(
+                URL,
                 wait_until="domcontentloaded",
                 timeout=90000
             )
 
-            page.wait_for_timeout(15000)
+            print("\nPAGE STATUS:", response.status if response else "None")
 
-            print("\nFINAL PAGE:", page.url)
+            page.wait_for_timeout(20000)
+
+            print("\nFINAL URL:", page.url)
+            print("PAGE TITLE:", page.title())
+
+            print("\nPAGE TEXT:")
+            print(page.locator("body").inner_text()[:4000])
 
         except Exception as error:
-            print("BROWSER ERROR:", error)
+            print("ERROR:", error)
 
         finally:
             browser.close()
 
-    print("\nINVESTIGATION COMPLETE")
+    print("\nDIAGNOSTIC COMPLETE")
 
 
 if __name__ == "__main__":
