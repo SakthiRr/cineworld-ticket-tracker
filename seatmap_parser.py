@@ -1,10 +1,8 @@
 
-from email import policy
-from email.parser import BytesParser
-from html.parser import HTMLParser
-from collections import Counter
 import csv
 import json
+from html.parser import HTMLParser
+from collections import Counter
 from pathlib import Path
 
 
@@ -24,9 +22,9 @@ class SeatParser(HTMLParser):
             label = attrs.get("aria-label", "")
 
             if "v-seat-picker-seat--available" in classes:
-    status = "available"
+                status = "available"
             elif "v-seat-picker-seat--unavailable" in classes:
-    status = "unavailable"
+                status = "unavailable"
             else:
                 status = "unknown"
 
@@ -34,9 +32,7 @@ class SeatParser(HTMLParser):
                 "seat": label.split()[-1] if label else "",
                 "label": label,
                 "status": status,
-                "house_seat": (
-                    "v-seat-picker-seat--house" in classes
-                )
+                "house_seat": "v-seat-picker-seat--house" in classes
             })
 
 
@@ -47,25 +43,12 @@ def main():
         print("ERROR: Sample HTML file not found!")
         return
 
-    raw = SAMPLE_FILE.read_bytes()
-    message = BytesParser(policy=policy.default).parsebytes(raw)
-
-    html = ""
-
-    for part in message.walk():
-        if part.get_content_type() == "text/html":
-            html = part.get_content()
-            break
-
-    if not html:
-        print("ERROR: HTML content not found!")
-        return
+    html = SAMPLE_FILE.read_text(encoding="utf-8", errors="replace")
 
     parser = SeatParser()
     parser.feed(html)
 
     seats = parser.seats
-
     counts = Counter(seat["status"] for seat in seats)
 
     result = {
@@ -73,23 +56,19 @@ def main():
         "available": counts["available"],
         "unavailable": counts["unavailable"],
         "unknown": counts["unknown"],
-        "house_seats": sum(
-            seat["house_seat"] for seat in seats
-        ),
+        "house_seats": sum(seat["house_seat"] for seat in seats),
         "seats": seats
     }
 
-    with open("seatmap_report.csv", "w", newline="") as file:
+    with open("seatmap_report.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=[
-                "seat", "label", "status", "house_seat"
-            ]
+            fieldnames=["seat", "label", "status", "house_seat"]
         )
         writer.writeheader()
         writer.writerows(seats)
 
-    with open("seatmap_report.json", "w") as file:
+    with open("seatmap_report.json", "w", encoding="utf-8") as file:
         json.dump(result, file, indent=4)
 
     print("TOTAL SEATS:", result["total_detected"])
@@ -102,4 +81,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-      
