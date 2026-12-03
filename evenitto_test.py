@@ -14,7 +14,7 @@ CITIES = [
     "belfast",
 ]
 
-DATE = "2026-12-25"
+DATE = "2026-12-24"
 
 
 def main():
