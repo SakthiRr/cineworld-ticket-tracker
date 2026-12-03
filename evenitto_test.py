@@ -11,7 +11,6 @@ def test_evenitto_page():
     session.headers.update({"User-Agent": "Mozilla/5.0"})
 
     response = session.get(PAGE, timeout=30)
-    print("PAGE STATUS:", response.status_code)
 
     scripts = re.findall(
         r'<script[^>]+src=["\']([^"\']+)',
@@ -19,47 +18,27 @@ def test_evenitto_page():
         re.IGNORECASE
     )
 
-    print("JAVASCRIPT FILES:", len(scripts))
-
-    keywords = [
-        "screenings",
-        "venues",
-        "cinemas",
-        "showtimes",
-        "/api/",
-        "graphql"
-    ]
+    print("PAGE STATUS:", response.status_code)
 
     for script in scripts:
         script_url = urljoin(BASE, script)
 
         try:
-            result = session.get(script_url, timeout=30)
+            js = session.get(script_url, timeout=30).text
 
-            if result.status_code != 200:
-                continue
+            matches = list(re.finditer(r'/api/', js, re.IGNORECASE))
 
-            js = result.text
+            if matches:
+                print("\nFILE:", script)
+                print("API REFERENCES:", len(matches))
 
-            for keyword in keywords:
-                matches = list(re.finditer(
-                    re.escape(keyword),
-                    js,
-                    re.IGNORECASE
-                ))
-
-                if matches:
-                    print("\nFILE:", script)
-                    print("KEYWORD:", keyword)
-                    print("MATCHES:", len(matches))
-
-                    for match in matches[:2]:
-                        start = max(0, match.start() - 150)
-                        end = min(len(js), match.end() + 250)
-                        print(js[start:end])
+                for match in matches[:8]:
+                    start = max(0, match.start() - 200)
+                    end = min(len(js), match.end() + 350)
+                    print("\n", js[start:end])
 
         except requests.RequestException as error:
-            print("SCRIPT ERROR:", error)
+            print("ERROR:", error)
 
 
 if __name__ == "__main__":
