@@ -1,36 +1,40 @@
 import requests
-import re
+from html.parser import HTMLParser
 
-url = "https://evenitto.com/gb/en/movies/king?city=london"
+
+URL = "https://evenitto.com/gb/en/movies/king?city=london"
+
+
+class VenueParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.venues = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            attrs = dict(attrs)
+            href = attrs.get("href", "")
+
+            if "/gb/en/venues/" in href:
+                self.venues.add(href)
 
 
 def test_evenitto_page():
     response = requests.get(
-        url,
+        URL,
         headers={"User-Agent": "Mozilla/5.0"},
         timeout=30
     )
 
-    html = response.text
-
     print("STATUS:", response.status_code)
 
-    patterns = [
-        r'api/[a-z]{2}/[a-z]{2}/[^"\\ ]+',
-        r'"[^"]*screen[^"]*"',
-        r'"[^"]*venue[^"]*"',
-        r'"[^"]*film[^"]*"',
-        r'"[^"]*show[^"]*"'
-    ]
+    parser = VenueParser()
+    parser.feed(response.text)
 
-    for pattern in patterns:
-        matches = re.findall(pattern, html, re.IGNORECASE)
+    print("LONDON VENUE LINKS:", len(parser.venues))
 
-        print("\nPATTERN:", pattern)
-        print("COUNT:", len(matches))
-
-        for match in matches[:15]:
-            print(match)
+    for venue in sorted(parser.venues):
+        print("https://evenitto.com" + venue)
 
 
 if __name__ == "__main__":
