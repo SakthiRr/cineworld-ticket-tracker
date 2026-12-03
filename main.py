@@ -1,9 +1,9 @@
 
-from seatmap_parser import main as parse_seatmap
+from evenitto_test import test_evenitto
 
 def main():
-    print("CINEWORLD AUTOMATIC SEAT TRACKER")
-    parse_seatmap()
+    print("CINEWORLD KING UK TRACKER")
+    test_evenitto()
 
 if __name__ == "__main__":
     main()
