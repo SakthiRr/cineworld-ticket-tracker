@@ -1,26 +1,39 @@
 import requests
+from html.parser import HTMLParser
 
 
-def test_booking_link():
-    url = "https://evenitto.com/api/out/oAlNjuRsoMdLbX6eXIAwNehM3laeCgddlPMQp1NLwRZBMKnKq83wILxEpicj0mF88jb5Lmy93-T8vqh2Ik5aHYPpOXny_ZBG0uos"
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
 
-    try:
-        response = requests.get(
-            url,
-            timeout=30,
-            headers={"User-Agent": "Mozilla/5.0"},
-            allow_redirects=False
-        )
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        href = attrs.get("href", "")
 
-        print("EVENITTO BOOKING LINK TEST")
-        print("HTTP STATUS:", response.status_code)
-        print("REDIRECT LOCATION:", response.headers.get("Location"))
-        print("CONTENT TYPE:", response.headers.get("Content-Type"))
-        print("RESPONSE:", response.text[:500])
+        if href and ("cineworld" in href.lower() or "/api/out/" in href):
+            self.links.append(href)
 
-    except requests.RequestException as error:
-        print("ERROR:", error)
+
+def test_evenitto_page():
+    url = "https://evenitto.com/gb/en/movies/king?city=london"
+
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
+
+    print("STATUS:", response.status_code)
+
+    parser = PageParser()
+    parser.feed(response.text)
+
+    print("MATCHING LINKS:", len(parser.links))
+
+    for link in parser.links[:10]:
+        print(link)
 
 
 if __name__ == "__main__":
-    test_booking_link()
+    test_evenitto_page()
