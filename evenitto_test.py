@@ -9,21 +9,23 @@ response = requests.get(
     timeout=30
 )
 
+html = response.text
+
 print("STATUS:", response.status_code)
+print("PAGE SIZE:", len(html))
 
-patterns = [
-    r"https?[^\"'\s<>]*cineworld[^\"'\s<>]*",
-    r"/order/showtimes/[^\"'\s<>]*",
-    r"sessionId.{0,100}",
-    r"cinemaId.{0,100}"
-]
+for word in ["King", "screenings", "cinema", "venue", "showtime", "__NEXT_DATA__", "__NUXT__"]:
+    print(word, ":", html.lower().count(word.lower()))
 
-for pattern in patterns:
-    matches = re.findall(pattern, response.text, re.IGNORECASE)
-    print("\nPATTERN:", pattern)
-    print("MATCHES:", len(matches))
+print("\nJAVASCRIPT FILES:")
 
-    for match in matches[:10]:
-        print(match)
-def test_evenitto_page():
-    pass
+scripts = re.findall(
+    r'<script[^>]+src=["\']([^"\']+)',
+    html,
+    re.IGNORECASE
+)
+
+print("SCRIPT COUNT:", len(scripts))
+
+for script in scripts[:15]:
+    print(script)
