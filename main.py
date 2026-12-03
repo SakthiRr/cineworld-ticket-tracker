@@ -1,11 +1,9 @@
-from datetime import datetime, timezone
-from cineworld import test_cineworld_api
+
+from seatmap_parser import main as parse_seatmap
 
 def main():
-    print("CINEWORLD AUTOMATIC TRACKER")
-    print("Run time:", datetime.now(timezone.utc).isoformat())
-
-    test_cineworld_api()
+    print("CINEWORLD AUTOMATIC SEAT TRACKER")
+    parse_seatmap()
 
 if __name__ == "__main__":
     main()
