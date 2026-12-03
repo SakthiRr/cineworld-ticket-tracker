@@ -29,3 +29,4 @@ print("SCRIPT COUNT:", len(scripts))
 
 for script in scripts[:15]:
     print(script)
+def test_evenitto_page():
