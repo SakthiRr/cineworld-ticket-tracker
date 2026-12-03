@@ -5,133 +5,88 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 
-BASE = "https://evenitto.com"
-MOVIE_URL = BASE + "/gb/en/movies/king"
-
-
-def decode_destination(html):
-    match = re.search(
-        r'var d="([0-9a-f]+)",k=\((\d+)\*(\d+)\+(\d+)\)%256',
-        html
-    )
-
-    if not match:
-        return None
-
-    encrypted = match.group(1)
-    a, b, c = map(int, match.groups()[1:])
-    key = (a * b + c) % 256
-
-    decoded = bytearray()
-
-    for i in range(0, len(encrypted), 2):
-        value = int(encrypted[i:i + 2], 16)
-        decoded.append(value ^ ((key + i * 7) % 256))
-
-    try:
-        return decoded.decode("utf-8")
-    except UnicodeDecodeError:
-        return None
+URL = (
+    "https://web.cineworld.co.uk/"
+    "order/showtimes/118-70727/seats"
+    "?utm_source=evenitto&utm_medium=referral"
+)
 
 
 def main():
-    session = requests.Session()
-
-    session.headers.update({
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept": (
-            "text/html,application/xhtml+xml,"
-            "application/xml;q=0.9,*/*;q=0.8"
-        ),
-        "Accept-Language": "en-GB,en;q=0.9"
-    })
-
-    page = session.get(
-        MOVIE_URL,
-        params={
-            "city": "london",
-            "day": "2026-12-24"
-        },
-        timeout=30
-    )
-
-    print("EVENITTO STATUS:", page.status_code)
-
-    soup = BeautifulSoup(page.text, "html.parser")
-    target = None
-
-    for venue in soup.select('[data-cy="event-dates-venue"]'):
-        if "Cineworld London Hounslow" in venue.get_text(" ", strip=True):
-            link = venue.select_one(
-                '[data-cy="event-dates-slot"][href]'
-            )
-
-            if link:
-                challenge_url = urljoin(BASE, link["href"])
-                break
-    else:
-        print("ERROR: Screening link not found")
-        return
-
-    challenge = session.get(
-        challenge_url,
-        allow_redirects=False,
-        timeout=30
-    )
-
-    destination = decode_destination(challenge.text)
-
-    if not destination:
-        print("ERROR: Could not decode Cineworld URL")
-        return
-
-    print("DECODED CINEWORLD URL:", destination)
-
-    print("\nREQUESTING CINEWORLD SEAT MAP")
-
-    response = session.get(
-        destination,
+    response = requests.get(
+        URL,
         headers={
-            "Referer": "https://evenitto.com/",
-            "Accept": "text/html,application/xhtml+xml,*/*"
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            )
         },
         timeout=30
     )
 
-    print("CINEWORLD STATUS:", response.status_code)
-    print("FINAL URL:", response.url)
-    print("CONTENT TYPE:", response.headers.get("Content-Type"))
-    print("SERVER:", response.headers.get("Server"))
+    print("STATUS:", response.status_code)
     print("HTML SIZE:", len(response.text))
 
-    print("\nPAGE TITLE:")
-    title = BeautifulSoup(
-        response.text, "html.parser"
-    ).title
-    print(title.get_text(strip=True) if title else "No title")
+    soup = BeautifulSoup(response.text, "html.parser")
 
-    print("\nSEAT MAP CHECKS:")
-    for marker in [
-        "v-seat-picker-seat",
-        "v-seat-picker-seat--available",
-        "v-seat-picker-seat--unavailable",
-        "v-seat-picker-seat--house"
-    ]:
-        print(marker, ":", response.text.count(marker))
+    print("\nJAVASCRIPT FILES:")
 
-    print("\nCLOUDFLARE CHECK:")
-    print(
-        "YES" if "Just a moment" in response.text
-        or "challenge-platform" in response.text
-        else "NO obvious challenge marker"
-    )
+    scripts = soup.find_all("script", src=True)
 
-    print("\nRESPONSE PREVIEW:")
-    print(response.text[:1000])
+    for script in scripts:
+        print(urljoin(URL, script["src"]))
+
+    print("\nEMBEDDED DATA SCRIPTS:")
+
+    for script in soup.find_all("script"):
+        script_id = script.get("id", "")
+        script_text = script.string or script.get_text()
+
+        if script_id or script_text.strip():
+            print(
+                "ID:", script_id,
+                "| TYPE:", script.get("type", ""),
+                "| LENGTH:", len(script_text)
+            )
+
+            if script_id == "__NEXT_DATA__":
+                print("NEXT DATA PREVIEW:")
+                print(script_text[:2000])
+
+    print("\nKEYWORD COUNTS IN HTML:")
+
+    keywords = [
+        "seat",
+        "seat-picker",
+        "showtime",
+        "showId",
+        "sessionId",
+        "availability",
+        "api/",
+        "__NEXT_DATA__",
+        "pageProps",
+        "prerenderReady"
+    ]
+
+    html_lower = response.text.lower()
+
+    for keyword in keywords:
+        print(keyword, ":", html_lower.count(keyword.lower()))
+
+    print("\nHTML MATCHING CONTEXT:")
+
+    for keyword in ["seat", "showtime", "api/"]:
+        matches = list(
+            re.finditer(re.escape(keyword), html_lower)
+        )
+
+        for match in matches[:3]:
+            start = max(0, match.start() - 200)
+            end = min(len(response.text), match.end() + 400)
+
+            print("\n---", keyword, "---")
+            print(response.text[start:end])
 
     print("\nDIAGNOSTIC COMPLETE")
 
