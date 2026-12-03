@@ -1,4 +1,4 @@
-from evenitto_test import test_booking_link
+from evenitto_test import test_evenitto_page
 
 if __name__ == "__main__":
-    test_booking_link()
+    test_evenitto_page()
