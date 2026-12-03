@@ -1,4 +1,4 @@
-from evenitto_test import test_evenitto_page
+from evenitto_test import main
 
 if __name__ == "__main__":
-    test_evenitto_page()
+    main()
