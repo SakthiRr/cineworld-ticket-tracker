@@ -1,44 +1,36 @@
 import requests
 import re
-from urllib.parse import urljoin
 
-BASE = "https://evenitto.com"
-PAGE = BASE + "/gb/en/movies/king?city=london"
+url = "https://evenitto.com/gb/en/movies/king?city=london"
 
 
 def test_evenitto_page():
-    session = requests.Session()
-    session.headers.update({"User-Agent": "Mozilla/5.0"})
-
-    response = session.get(PAGE, timeout=30)
-
-    scripts = re.findall(
-        r'<script[^>]+src=["\']([^"\']+)',
-        response.text,
-        re.IGNORECASE
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
     )
 
-    print("PAGE STATUS:", response.status_code)
+    html = response.text
 
-    for script in scripts:
-        script_url = urljoin(BASE, script)
+    print("STATUS:", response.status_code)
 
-        try:
-            js = session.get(script_url, timeout=30).text
+    patterns = [
+        r'"venueId"\s*:\s*"[^"]+"',
+        r'"venue"\s*:\s*\{',
+        r'"startsAt"\s*:\s*"[^"]+"',
+        r'"bookingUrl"\s*:\s*"[^"]+"',
+        r'"screeningId"\s*:\s*"[^"]+"',
+        r'"movieId"\s*:\s*"[^"]+"'
+    ]
 
-            matches = list(re.finditer(r'/api/', js, re.IGNORECASE))
+    for pattern in patterns:
+        matches = re.findall(pattern, html, re.IGNORECASE)
+        print("\nPATTERN:", pattern)
+        print("COUNT:", len(matches))
 
-            if matches:
-                print("\nFILE:", script)
-                print("API REFERENCES:", len(matches))
-
-                for match in matches[:8]:
-                    start = max(0, match.start() - 200)
-                    end = min(len(js), match.end() + 350)
-                    print("\n", js[start:end])
-
-        except requests.RequestException as error:
-            print("ERROR:", error)
+        for match in matches[:5]:
+            print(match)
 
 
 if __name__ == "__main__":
