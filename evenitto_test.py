@@ -1,41 +1,64 @@
 import requests
 from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 
 URL = "https://evenitto.com/gb/en/movies/king?city=london"
 
+KEYWORDS = [
+    "event-dates-day",
+    "event-dates-place",
+    "event-dates-more-places",
+    "URLSearchParams",
+    "searchParams",
+    "event-dates-status",
+]
+
 
 def main():
-    response = requests.get(
-        URL,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0"
+    })
 
-    print("STATUS:", response.status_code)
+    response = session.get(URL, timeout=30)
+    print("PAGE STATUS:", response.status_code)
 
     soup = BeautifulSoup(response.text, "html.parser")
+    scripts = soup.find_all("script", src=True)
 
-    print("\n--- DATE BUTTONS ---")
+    print("JAVASCRIPT FILES:", len(scripts))
 
-    for button in soup.select('[data-cy="event-dates-day"]'):
-        print({
-            "text": button.get_text(" ", strip=True),
-            "aria_label": button.get("aria-label"),
-            "aria_pressed": button.get("aria-pressed"),
-            "attributes": button.attrs
-        })
+    found = 0
 
-    print("\n--- CITY BUTTONS ---")
+    for script in scripts:
+        script_url = urljoin(URL, script["src"])
 
-    for button in soup.select(
-        '[data-cy*="event-dates-place"], '
-        '[data-cy*="event-dates-city"], '
-        '.eps-chip'
-    ):
-        print({
-            "text": button.get_text(" ", strip=True),
-            "attributes": button.attrs
-        })
+        try:
+            js_response = session.get(script_url, timeout=20)
+
+            if js_response.status_code != 200:
+                continue
+
+            js = js_response.text
+
+            for keyword in KEYWORDS:
+                position = js.find(keyword)
+
+                if position >= 0:
+                    found += 1
+
+                    start = max(0, position - 500)
+                    end = min(len(js), position + 1200)
+
+                    print("\nMATCH:", keyword)
+                    print("FILE:", script_url)
+                    print(js[start:end])
+                    print("\n--------------------")
+
+        except requests.RequestException:
+            continue
+
+    print("\nTOTAL MATCHES:", found)
 
 
 if __name__ == "__main__":
