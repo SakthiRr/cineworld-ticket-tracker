@@ -1,32 +1,50 @@
 import requests
-import re
+import json
+from bs4 import BeautifulSoup
 
-BASE = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
+
+URL = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
+
+
+def extract_events(data):
+    if isinstance(data, dict):
+        if data.get("@type") == "Event":
+            print("\nEVENT:", data.get("name"))
+            print("DATE:", data.get("startDate"))
+            print("URL:", data.get("url"))
+
+        for value in data.values():
+            extract_events(value)
+
+    elif isinstance(data, list):
+        for item in data:
+            extract_events(item)
 
 
 def test_evenitto_page():
-    for page in [1, 2]:
-        url = BASE if page == 1 else BASE + "?page=2#events"
+    response = requests.get(
+        URL,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
 
-        response = requests.get(
-            url,
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=30
-        )
+    print("STATUS:", response.status_code)
 
-        print("\nPAGE:", page)
-        print("STATUS:", response.status_code)
-        print("PAGE SIZE:", len(response.text))
+    soup = BeautifulSoup(response.text, "html.parser")
 
-        matches = list(re.finditer(r"king", response.text, re.IGNORECASE))
-        print("KING MENTIONS:", len(matches))
+    scripts = soup.find_all(
+        "script",
+        type="application/ld+json"
+    )
 
-        for match in matches[:8]:
-            start = max(0, match.start() - 400)
-            end = min(len(response.text), match.end() + 700)
+    print("JSON-LD BLOCKS:", len(scripts))
 
-            print("\n--- KING DETAILS ---")
-            print(response.text[start:end])
+    for script in scripts:
+        try:
+            data = json.loads(script.string or script.get_text())
+            extract_events(data)
+        except Exception:
+            continue
 
 
 if __name__ == "__main__":
