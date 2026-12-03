@@ -1,47 +1,46 @@
 
 import requests
 from bs4 import BeautifulSoup
-
+from urllib.parse import urljoin
 
 def main():
-    URL = "https://evenitto.com/gb/en/movies/king?city=london"
+    url = "https://evenitto.com/gb/en/movies/king?city=london"
 
     response = requests.get(
-        URL,
+        url,
         headers={"User-Agent": "Mozilla/5.0"},
         timeout=30
     )
 
-    print("HTTP STATUS:", response.status_code)
-
-    if response.status_code != 200:
-        print("Could not load Evenitto.")
-        return
-
     soup = BeautifulSoup(response.text, "html.parser")
 
-    print("\n--- CITY SELECTORS ---")
+    print("EVENITTO JAVASCRIPT INSPECTION")
+    print("STATUS:", response.status_code)
 
-    for element in soup.select('[data-cy="event-dates-place"]'):
-        print(
-            "TEXT:", element.get_text(" ", strip=True),
-            "| ARIA:", element.get("aria-label"),
-            "| ATTRIBUTES:", element.attrs
-        )
+    scripts = soup.find_all("script", src=True)
 
-    print("\n--- MORE CITIES BUTTONS ---")
+    print("\nTOTAL JAVASCRIPT FILES:", len(scripts))
 
-    for element in soup.select('[data-cy="event-dates-more-places"]'):
-        print(element)
+    for script in scripts:
+        script_url = urljoin(url, script["src"])
+        print(script_url)
 
-    print("\n--- CITY-RELATED BUTTONS ---")
+    print("\n--- INLINE CITY DATA ---")
 
-    for element in soup.find_all("button"):
-        text = element.get_text(" ", strip=True)
-        if text and any(word in text.lower() for word in [
-            "more", "city", "london", "birmingham",
-            "edinburgh", "belfast", "ruislip"
+    for script in soup.find_all("script"):
+        content = script.string or script.get_text()
+
+        if content and any(term in content.lower() for term in [
+            "event-dates-more-places",
+            "event-dates-place",
+            "cities",
+            "places"
         ]):
-            print(text, "|", element.attrs)
+            print(content[:5000])
+            print("\n--------------------")
 
-    print("\nCITY DISCOVERY CHECK COMPLETE")
+    print("\nINSPECTION COMPLETE")
+
+
+if __name__ == "__main__":
+    main()
