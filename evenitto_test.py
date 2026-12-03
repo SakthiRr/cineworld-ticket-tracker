@@ -1,26 +1,45 @@
 
 import requests
+import re
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
+
 
 BASE = "https://evenitto.com"
 MOVIE_URL = BASE + "/gb/en/movies/king"
 
 
+def decode_destination(html):
+    match = re.search(r'var d="([0-9a-f]+)"', html)
+
+    if not match:
+        return None
+
+    encrypted = match.group(1)
+    key = (101 * 111 + 87) % 256
+
+    decoded = bytearray()
+
+    for i in range(0, len(encrypted), 2):
+        value = int(encrypted[i:i + 2], 16)
+        value ^= (key + i * 7) % 256
+        decoded.append(value)
+
+    return decoded.decode("utf-8")
+
+
 def main():
     session = requests.Session()
-
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-GB,en;q=0.9"
-    }
-
-    session.headers.update(headers)
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0"
+    })
 
     page = session.get(
         MOVIE_URL,
-        params={"city": "london", "day": "2026-12-24"},
+        params={
+            "city": "london",
+            "day": "2026-12-24"
+        },
         timeout=30
     )
 
@@ -40,39 +59,33 @@ def main():
 
             if link:
                 target = urljoin(BASE, link["href"])
+                print("CINEMA:", name)
+                print("SHOWTIME:", link.get_text(" ", strip=True))
                 break
 
     if not target:
         print("ERROR: Screening link not found")
         return
 
-    print("SCREENING LINK FOUND: YES")
-    print("SESSION COOKIES:", list(session.cookies.keys()))
-
-    print("\nREQUESTING REDIRECT LINK")
+    print("\nREQUESTING EVENITTO LINK")
 
     result = session.get(
         target,
-        headers={
-            "Referer": page.url,
-            "Accept": "text/html,application/xhtml+xml,*/*"
-        },
         allow_redirects=False,
         timeout=30
     )
 
-    print("STATUS:", result.status_code)
-    print("FINAL URL:", result.url)
-    print("CONTENT TYPE:", result.headers.get("Content-Type"))
-    print("LOCATION HEADER:", result.headers.get("Location"))
-    print("SERVER:", result.headers.get("Server"))
-    print("REDIRECT HISTORY:", len(result.history))
-    print("SET-COOKIE NAMES:", [
-        cookie.name for cookie in result.cookies
-    ])
+    print("EVENITTO STATUS:", result.status_code)
 
-    print("\nRESPONSE BODY PREVIEW:")
-    print(result.text[:3000])
+    destination = decode_destination(result.text)
+
+    if destination:
+        print("\nDECODE SUCCESSFUL")
+        print("CINEWORLD DESTINATION:")
+        print(destination)
+    else:
+        print("\nDECODE FAILED")
+        print("Expected encoded destination was not found.")
 
     print("\nDIAGNOSTIC COMPLETE")
 
