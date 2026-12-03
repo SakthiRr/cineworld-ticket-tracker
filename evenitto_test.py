@@ -4,71 +4,77 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 BASE = "https://evenitto.com"
+MOVIE_URL = BASE + "/gb/en/movies/king"
+
 
 def main():
-    response = requests.get(
-        BASE + "/gb/en/movies/king",
+    session = requests.Session()
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-GB,en;q=0.9"
+    }
+
+    session.headers.update(headers)
+
+    page = session.get(
+        MOVIE_URL,
         params={"city": "london", "day": "2026-12-24"},
-        headers={"User-Agent": "Mozilla/5.0"},
         timeout=30
     )
 
-    soup = BeautifulSoup(response.text, "html.parser")
+    print("MOVIE PAGE STATUS:", page.status_code)
 
-    keywords = [
-        "/api/out/",
-        "api/out",
-        "ticketHref",
-        "eps-slot",
-        "noopener",
-        "nofollow"
-    ]
+    soup = BeautifulSoup(page.text, "html.parser")
 
-    print("PAGE STATUS:", response.status_code)
+    target = None
 
-    for script in soup.find_all("script", src=True):
-        script_url = urljoin(BASE, script["src"])
+    for venue in soup.select('[data-cy="event-dates-venue"]'):
+        name = venue.get_text(" ", strip=True)
 
-        try:
-            js = requests.get(
-                script_url,
-                headers={"User-Agent": "Mozilla/5.0"},
-                timeout=30
-            ).text
+        if "Cineworld London Hounslow" in name:
+            link = venue.select_one(
+                '[data-cy="event-dates-slot"][href]'
+            )
 
-            found = []
+            if link:
+                target = urljoin(BASE, link["href"])
+                break
 
-            for keyword in keywords:
-                if keyword.lower() in js.lower():
-                    found.append(keyword)
+    if not target:
+        print("ERROR: Screening link not found")
+        return
 
-            if not found:
-                continue
+    print("SCREENING LINK FOUND: YES")
+    print("SESSION COOKIES:", list(session.cookies.keys()))
 
-            print("\n" + "=" * 60)
-            print("FILE:", script_url)
-            print("MATCHES:", found)
+    print("\nREQUESTING REDIRECT LINK")
 
-            for keyword in found:
-                start = 0
-                count = 0
+    result = session.get(
+        target,
+        headers={
+            "Referer": page.url,
+            "Accept": "text/html,application/xhtml+xml,*/*"
+        },
+        allow_redirects=False,
+        timeout=30
+    )
 
-                while count < 3:
-                    pos = js.lower().find(keyword.lower(), start)
+    print("STATUS:", result.status_code)
+    print("FINAL URL:", result.url)
+    print("CONTENT TYPE:", result.headers.get("Content-Type"))
+    print("LOCATION HEADER:", result.headers.get("Location"))
+    print("SERVER:", result.headers.get("Server"))
+    print("REDIRECT HISTORY:", len(result.history))
+    print("SET-COOKIE NAMES:", [
+        cookie.name for cookie in result.cookies
+    ])
 
-                    if pos == -1:
-                        break
+    print("\nRESPONSE BODY PREVIEW:")
+    print(result.text[:3000])
 
-                    print("\nKEYWORD:", keyword)
-                    print(js[max(0, pos-700):pos+1800])
-
-                    start = pos + len(keyword)
-                    count += 1
-
-        except Exception as error:
-            print("ERROR:", error)
-
-    print("\nSEARCH COMPLETE")
+    print("\nDIAGNOSTIC COMPLETE")
 
 
 if __name__ == "__main__":
