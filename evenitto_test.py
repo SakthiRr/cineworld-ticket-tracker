@@ -1,45 +1,37 @@
 
 import requests
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 
 def main():
-    url = "https://evenitto.com/gb/en/movies/king?city=london"
+    urls = [
+        "https://evenitto.com/api/gb/en/cities",
+        "https://evenitto.com/api/gb/en/cities?market=gb&locale=en"
+    ]
 
-    response = requests.get(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/json"
+    }
 
-    soup = BeautifulSoup(response.text, "html.parser")
+    for url in urls:
+        print("\n" + "=" * 50)
+        print("TESTING:", url)
 
-    print("EVENITTO JAVASCRIPT INSPECTION")
-    print("STATUS:", response.status_code)
+        try:
+            response = requests.get(
+                url,
+                headers=headers,
+                timeout=30
+            )
 
-    scripts = soup.find_all("script", src=True)
+            print("STATUS:", response.status_code)
+            print("CONTENT TYPE:", response.headers.get("content-type"))
+            print("RESPONSE:")
+            print(response.text[:10000])
 
-    print("\nTOTAL JAVASCRIPT FILES:", len(scripts))
+        except Exception as error:
+            print("ERROR:", error)
 
-    for script in scripts:
-        script_url = urljoin(url, script["src"])
-        print(script_url)
-
-    print("\n--- INLINE CITY DATA ---")
-
-    for script in soup.find_all("script"):
-        content = script.string or script.get_text()
-
-        if content and any(term in content.lower() for term in [
-            "event-dates-more-places",
-            "event-dates-place",
-            "cities",
-            "places"
-        ]):
-            print(content[:5000])
-            print("\n--------------------")
-
-    print("\nINSPECTION COMPLETE")
+    print("\nCITY API TEST COMPLETE")
 
 
 if __name__ == "__main__":
