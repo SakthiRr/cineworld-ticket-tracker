@@ -1,80 +1,49 @@
 
+import re
 import requests
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin
+
 
 def main():
-    page_url = "https://evenitto.com/gb/en/movies/king?city=london"
+    url = "https://evenitto.com/_next/static/chunks/2_0_j98myoyny.js"
 
-    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
 
-    response = requests.get(page_url, headers=headers, timeout=30)
-    soup = BeautifulSoup(response.text, "html.parser")
+    print("STATUS:", response.status_code)
 
-    scripts = soup.find_all("script", src=True)
+    if response.status_code != 200:
+        print("Could not download the JavaScript file.")
+        return
 
-    terms = [
-        "event-dates-more-places",
-        "event-dates-place",
-        "more-places",
-        "showAllCities",
-        "cities"
-    ]
+    content = response.text
+    marker = '16380,a=>{a.s(["f",0,['
 
-    print("SEARCHING EVENITTO JAVASCRIPT")
-    print("FILES FOUND:", len(scripts))
+    position = content.find(marker)
 
-    for script in scripts:
-        js_url = urljoin(page_url, script["src"])
+    if position == -1:
+        print("City list marker not found.")
+        return
 
-        try:
-            js_response = requests.get(
-                js_url,
-                headers=headers,
-                timeout=30
-            )
+    start = position + len(marker)
+    end = content.find("])", start)
 
-            if js_response.status_code != 200:
-                continue
+    if end == -1:
+        print("Could not locate the end of the city list.")
+        return
 
-            content = js_response.text
-            matches = []
+    city_data = content[start:end]
+    cities = re.findall(r'"([^"]+)"', city_data)
 
-            for term in terms:
-                start = 0
+    print("\nTOTAL CITY SLUGS:", len(cities))
+    print("\nCOMPLETE CITY LIST:")
 
-                while True:
-                    position = content.find(term, start)
+    for city in cities:
+        print(city)
 
-                    if position == -1:
-                        break
-
-                    matches.append((position, term))
-                    start = position + len(term)
-
-            if matches:
-                print("\n" + "=" * 60)
-                print("FILE:", js_url)
-
-                shown = set()
-
-                for position, term in matches:
-                    start = max(0, position - 700)
-                    end = min(len(content), position + 1500)
-                    snippet = content[start:end]
-
-                    if snippet not in shown:
-                        print("\nMATCH:", term)
-                        print(snippet)
-                        shown.add(snippet)
-
-                    if len(shown) >= 5:
-                        break
-
-        except Exception as error:
-            print("FILE ERROR:", js_url, error)
-
-    print("\nJAVASCRIPT SEARCH COMPLETE")
+    print("\nEXTRACTION COMPLETE")
 
 
 if __name__ == "__main__":
