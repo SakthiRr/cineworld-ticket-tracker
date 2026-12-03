@@ -5,88 +5,58 @@ import json
 SHOWTIME_ID = "118-70727"
 
 SEAT_URL = (
-    "https://web.cineworld.co.uk/order/showtimes/"
-    + SHOWTIME_ID
-    + "/seats?utm_source=evenitto&utm_medium=referral"
+    f"https://web.cineworld.co.uk/order/showtimes/"
+    f"{SHOWTIME_ID}/seats?utm_source=evenitto&utm_medium=referral"
 )
 
 
 def main():
-    print("=" * 55)
-    print("CINEWORLD PLAYWRIGHT BROWSER TEST")
-    print("=" * 55)
+    print("CINEWORLD API RESPONSE INVESTIGATION")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
 
-        page = browser.new_page(
-            user_agent=(
-                "Mozilla/5.0 (X11; Linux x86_64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            )
-        )
+        def capture_response(response):
+            if "seat-availability" in response.url:
+                print("\n" + "=" * 55)
+                print("SEAT AVAILABILITY API FOUND")
+                print("STATUS:", response.status)
+                print("URL:", response.url)
 
-        page.on(
-            "response",
-            lambda response: print(
-                "API RESPONSE:",
-                response.status,
-                response.url[:180]
-            )
-            if "seat-availability" in response.url
-            else None
-        )
+                try:
+                    data = response.json()
+                    print("\nAPI JSON RESPONSE:")
+                    print(json.dumps(data, indent=2)[:15000])
+                except Exception as error:
+                    print("JSON ERROR:", error)
+                    try:
+                        print(response.text()[:5000])
+                    except Exception:
+                        print("Could not read response body.")
+
+                print("=" * 55)
+
+        page.on("response", capture_response)
 
         try:
-            print("\nOPENING SEAT PAGE:")
-            print(SEAT_URL)
-
-            response = page.goto(
+            page.goto(
                 SEAT_URL,
                 wait_until="domcontentloaded",
                 timeout=90000
             )
 
-            print("\nPAGE STATUS:", response.status if response else "No response")
-
             page.wait_for_timeout(15000)
 
-            print("FINAL URL:", page.url)
-            print("PAGE TITLE:", page.title())
-
-            text = page.locator("body").inner_text(timeout=15000)
-
-            print("\nPAGE TEXT PREVIEW:")
-            print(text[:5000])
-
-            print("\nSEAT ELEMENT CHECK:")
-
-            selectors = [
-                ".v-seat-picker-seat",
-                "[class*='seat-picker-seat']",
-                "[data-seat-id]",
-                "[data-testid*='seat']"
-            ]
-
-            for selector in selectors:
-                count = page.locator(selector).count()
-                print(selector, "=", count)
-
-            print("\nSCREENSHOT:")
-            page.screenshot(
-                path="cineworld_browser_test.png",
-                full_page=True
-            )
-            print("Screenshot saved.")
+            print("\nFINAL PAGE:", page.url)
 
         except Exception as error:
-            print("\nBROWSER ERROR:", str(error))
+            print("BROWSER ERROR:", error)
 
         finally:
             browser.close()
 
-    print("\nTEST COMPLETE")
+    print("\nINVESTIGATION COMPLETE")
 
 
 if __name__ == "__main__":
