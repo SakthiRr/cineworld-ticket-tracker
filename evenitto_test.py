@@ -1,67 +1,82 @@
+
 import requests
 from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+
+BASE = "https://evenitto.com"
+
+KEYWORDS = [
+    "api/out",
+    "ticketHref",
+    "window.open",
+    "location.href",
+    "location.assign",
+    "redirect"
+]
 
 
 def main():
-    url = "https://evenitto.com/gb/en/movies/king"
-
     response = requests.get(
-        url,
+        BASE + "/gb/en/movies/king",
         params={"city": "london", "day": "2026-12-24"},
         headers={"User-Agent": "Mozilla/5.0"},
         timeout=30
     )
 
-    print("STATUS:", response.status_code)
+    print("PAGE STATUS:", response.status_code)
 
     soup = BeautifulSoup(response.text, "html.parser")
+    scripts = soup.find_all("script", src=True)
 
-    print("\nSEARCHING EMBEDDED PAGE DATA")
+    print("JAVASCRIPT FILES:", len(scripts))
 
-    keywords = [
-        "api/out",
-        "cineworld.co.uk",
-        "order/showtimes",
-        "showtimes",
-        "bookingUrl",
-        "redirect"
-    ]
+    session = requests.Session()
+    session.headers.update({"User-Agent": "Mozilla/5.0"})
 
     matches = 0
 
-    for index, script in enumerate(soup.find_all("script"), 1):
-        content = script.string or script.get_text()
+    for script in scripts:
+        script_url = urljoin(BASE, script["src"])
 
-        if not content:
-            continue
+        try:
+            result = session.get(script_url, timeout=30)
 
-        found = [
-            word for word in keywords
-            if word.lower() in content.lower()
-        ]
+            if result.status_code != 200:
+                continue
 
-        if found:
+            content = result.text
+
+            found = [
+                word for word in KEYWORDS
+                if word.lower() in content.lower()
+            ]
+
+            if not found:
+                continue
+
             matches += 1
 
             print("\n" + "=" * 60)
-            print("SCRIPT:", index)
+            print("FILE:", script_url)
+            print("STATUS:", result.status_code)
             print("MATCHES:", ", ".join(found))
-            print("SCRIPT URL:", script.get("src", "INLINE SCRIPT"))
 
             for word in found:
                 position = content.lower().find(word.lower())
 
-                print("\nCONTEXT FOR:", word)
-                print(content[max(0, position - 500):position + 1500])
+                print("\nCONTEXT:", word)
+                print(
+                    content[
+                        max(0, position - 400):
+                        position + 1200
+                    ]
+                )
 
-    print("\nTOTAL MATCHING SCRIPTS:", matches)
+        except requests.RequestException as error:
+            print("DOWNLOAD ERROR:", script_url, error)
 
-    print("\nEXTERNAL JAVASCRIPT FILES")
-
-    for script in soup.find_all("script", src=True):
-        print(script.get("src"))
-
-    print("\nINSPECTION COMPLETE")
+    print("\nMATCHING JAVASCRIPT FILES:", matches)
+    print("INSPECTION COMPLETE")
 
 
 if __name__ == "__main__":
