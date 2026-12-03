@@ -2,62 +2,50 @@ import requests
 import json
 from bs4 import BeautifulSoup
 
-BASE = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
+URL = "https://evenitto.com/gb/en/movies/king?city=london"
 
 
-def extract_events(data, events):
+def inspect(data):
     if isinstance(data, dict):
         if data.get("@type") == "Event":
-            events.append(data)
+            print("\nEVENT:", data.get("name"))
+            print("DATE:", data.get("startDate"))
+            print("VENUE:", data.get("location"))
+            print("URL:", data.get("url"))
 
         for value in data.values():
-            extract_events(value, events)
+            inspect(value)
 
     elif isinstance(data, list):
         for item in data:
-            extract_events(item, events)
+            inspect(item)
 
 
 def test_evenitto_page():
-    all_events = []
+    response = requests.get(
+        URL,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
 
-    for page in [1, 2]:
-        url = BASE if page == 1 else BASE + "?page=2"
+    print("STATUS:", response.status_code)
+    print("PAGE SIZE:", len(response.text))
 
-        response = requests.get(
-            url,
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=30
-        )
+    soup = BeautifulSoup(response.text, "html.parser")
 
-        print("\nPAGE:", page, "STATUS:", response.status_code)
+    scripts = soup.find_all(
+        "script",
+        type="application/ld+json"
+    )
 
-        soup = BeautifulSoup(response.text, "html.parser")
+    print("JSON-LD BLOCKS:", len(scripts))
 
-        for script in soup.find_all(
-            "script",
-            type="application/ld+json"
-        ):
-            try:
-                data = json.loads(script.string or script.get_text())
-                extract_events(data, all_events)
-            except Exception:
-                continue
-
-    print("\nTOTAL EVENTS:", len(all_events))
-    print("\nEXACT KING MATCHES:")
-
-    matches = [
-        event for event in all_events
-        if event.get("name", "").strip().lower() == "king"
-    ]
-
-    print("MATCH COUNT:", len(matches))
-
-    for event in matches:
-        print("\nTITLE:", event.get("name"))
-        print("DATE:", event.get("startDate"))
-        print("URL:", event.get("url"))
+    for script in scripts:
+        try:
+            data = json.loads(script.string or script.get_text())
+            inspect(data)
+        except Exception:
+            continue
 
 
 if __name__ == "__main__":
