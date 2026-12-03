@@ -1,55 +1,32 @@
 import requests
-from html.parser import HTMLParser
+import re
 
-URL = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
-
-
-class LinkParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = []
-        self.current_link = None
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            attrs = dict(attrs)
-            self.current_link = {
-                "url": attrs.get("href", ""),
-                "text": ""
-            }
-
-    def handle_data(self, data):
-        if self.current_link:
-            self.current_link["text"] += data.strip() + " "
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self.current_link:
-            self.links.append(self.current_link)
-            self.current_link = None
+BASE = "https://evenitto.com/gb/en/venues/cineworld-london-ilford"
 
 
 def test_evenitto_page():
-    response = requests.get(
-        URL,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
+    for page in [1, 2]:
+        url = BASE if page == 1 else BASE + "?page=2#events"
 
-    print("STATUS:", response.status_code)
-    print("PAGE SIZE:", len(response.text))
+        response = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=30
+        )
 
-    parser = LinkParser()
-    parser.feed(response.text)
+        print("\nPAGE:", page)
+        print("STATUS:", response.status_code)
+        print("PAGE SIZE:", len(response.text))
 
-    print("\nRELEVANT LINKS:")
+        matches = list(re.finditer(r"king", response.text, re.IGNORECASE))
+        print("KING MENTIONS:", len(matches))
 
-    for link in parser.links:
-        text = link["text"].strip()
-        url = link["url"]
+        for match in matches[:8]:
+            start = max(0, match.start() - 400)
+            end = min(len(response.text), match.end() + 700)
 
-        if any(word in (text + url).lower()
-               for word in ["king", "book", "ticket", "screening", "show"]):
-            print(text, "->", url)
+            print("\n--- KING DETAILS ---")
+            print(response.text[start:end])
 
 
 if __name__ == "__main__":
