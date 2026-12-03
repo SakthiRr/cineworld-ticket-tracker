@@ -1,12 +1,10 @@
 
+import re
 import requests
-from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-PAGE_URL = (
-    "https://web.cineworld.co.uk/order/showtimes/"
-    "118-70727/seats?utm_source=evenitto&utm_medium=referral"
-)
+BASE = "https://web.cineworld.co.uk"
+BUILD_ID = "imfeBZLzfQtkc87cysTy-"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -17,44 +15,59 @@ KEYWORDS = [
     "getForShowtime",
     "getForOrder",
     "getSeatLayout",
-    "getByShowtime",
     "seatAvailabilities",
     "seatLayoutId",
-    "availability:",
-    "seating:",
 ]
 
 def main():
-    print("CINEWORLD SEAT API DEFINITION SCANNER")
+    print("CINEWORLD API DEFINITION SEARCH")
+    print("BUILD ID:", BUILD_ID)
 
-    response = requests.get(
-        PAGE_URL,
-        headers=HEADERS,
-        timeout=30
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    manifest_url = (
+        f"{BASE}/_next/static/{BUILD_ID}/_buildManifest.js"
     )
 
-    print("PAGE STATUS:", response.status_code)
+    print("\nDOWNLOADING BUILD MANIFEST")
+
+    response = session.get(manifest_url, timeout=30)
+    print("MANIFEST STATUS:", response.status_code)
 
     if response.status_code != 200:
-        print("Could not retrieve the page.")
+        print("Manifest unavailable. Stopping safely.")
         return
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    scripts = soup.find_all("script", src=True)
+    manifest = response.text
 
-    print("JAVASCRIPT FILES:", len(scripts))
+    files = set(re.findall(
+        r'["\']([^"\']+\.js)["\']',
+        manifest
+    ))
 
-    found = 0
+    # Previously discovered important JavaScript files
+    files.update([
+        "static/chunks/18icc96pm277f.js",
+        "static/chunks/1gv1mtq5arg68.js",
+        "static/chunks/2esw5eztyp7ew.js",
+    ])
 
-    for index, script in enumerate(scripts, 1):
-        js_url = urljoin(PAGE_URL, script["src"])
+    print("JAVASCRIPT FILES FOUND:", len(files))
+
+    matched_files = 0
+
+    for index, filename in enumerate(sorted(files), 1):
+        if filename.startswith("http"):
+            js_url = filename
+        else:
+            js_url = urljoin(
+                BASE + "/_next/",
+                filename.lstrip("/")
+            )
 
         try:
-            result = requests.get(
-                js_url,
-                headers=HEADERS,
-                timeout=30
-            )
+            result = session.get(js_url, timeout=30)
 
             if result.status_code != 200:
                 continue
@@ -77,22 +90,24 @@ def main():
             if not matches:
                 continue
 
-            found += 1
+            matched_files += 1
 
-            print("\n" + "=" * 60)
-            print(f"FILE [{index}]: {js_url.split('/')[-1]}")
+            print("\n" + "=" * 65)
+            print("FILE:", filename)
             print("MATCHES:", len(matches))
 
-            for keyword, position in matches[:12]:
+            for keyword, position in matches[:10]:
                 print("\nKEYWORD:", keyword)
-                print(js[max(0, position - 500):
-                         min(len(js), position + 900)])
+                print(
+                    js[max(0, position - 700):
+                       min(len(js), position + 1200)]
+                )
 
         except Exception as error:
-            print("DOWNLOAD ERROR:", error)
+            print("DOWNLOAD ERROR:", filename, error)
 
-    print("\nFILES WITH MATCHES:", found)
-    print("SCAN COMPLETE")
+    print("\nFILES WITH MATCHES:", matched_files)
+    print("SEARCH COMPLETE")
 
 if __name__ == "__main__":
     main()
