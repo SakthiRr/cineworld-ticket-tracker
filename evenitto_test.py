@@ -1,16 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 
-URL = "https://evenitto.com/gb/en/movies/king?city=london"
+BASE_URL = "https://evenitto.com/gb/en/movies/king"
 
-KEYWORDS = [
-    "event-dates-day",
-    "event-dates-place",
-    "event-dates-more-places",
-    "URLSearchParams",
-    "searchParams",
-    "event-dates-status",
+TESTS = [
+    ("original", {"city": "london"}),
+    ("date", {"city": "london", "date": "2026-12-25"}),
+    ("day", {"city": "london", "day": "2026-12-25"}),
+    ("from", {"city": "london", "from": "2026-12-25"}),
 ]
 
 
@@ -20,45 +17,39 @@ def main():
         "User-Agent": "Mozilla/5.0"
     })
 
-    response = session.get(URL, timeout=30)
-    print("PAGE STATUS:", response.status_code)
+    for test_name, params in TESTS:
+        response = session.get(
+            BASE_URL,
+            params=params,
+            timeout=30
+        )
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    scripts = soup.find_all("script", src=True)
+        soup = BeautifulSoup(response.text, "html.parser")
 
-    print("JAVASCRIPT FILES:", len(scripts))
+        selected_day = soup.select_one(
+            '[data-cy="event-dates-day"][aria-pressed="true"]'
+        )
 
-    found = 0
+        selected_city = soup.select_one(
+            '[data-cy="event-dates-place"][aria-pressed="true"]'
+        )
 
-    for script in scripts:
-        script_url = urljoin(URL, script["src"])
+        venues = soup.select('[data-cy="event-dates-venue"]')
+        slots = soup.select('[data-cy="event-dates-slot"]')
 
-        try:
-            js_response = session.get(script_url, timeout=20)
-
-            if js_response.status_code != 200:
-                continue
-
-            js = js_response.text
-
-            for keyword in KEYWORDS:
-                position = js.find(keyword)
-
-                if position >= 0:
-                    found += 1
-
-                    start = max(0, position - 500)
-                    end = min(len(js), position + 1200)
-
-                    print("\nMATCH:", keyword)
-                    print("FILE:", script_url)
-                    print(js[start:end])
-                    print("\n--------------------")
-
-        except requests.RequestException:
-            continue
-
-    print("\nTOTAL MATCHES:", found)
+        print("\nTEST:", test_name)
+        print("URL:", response.url)
+        print("STATUS:", response.status_code)
+        print(
+            "SELECTED DATE:",
+            selected_day.get("aria-label") if selected_day else "Not found"
+        )
+        print(
+            "SELECTED CITY:",
+            selected_city.get_text(" ", strip=True) if selected_city else "Not found"
+        )
+        print("VENUES ON PAGE:", len(venues))
+        print("SHOWTIMES ON PAGE:", len(slots))
 
 
 if __name__ == "__main__":
