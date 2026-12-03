@@ -21,6 +21,8 @@ jobs:
 
       - name: Install packages
         run: pip install -r requirements.txt
+      - name: Install Playwright browser
+        run: playwright install chromium
 
       - name: Run Cineworld tracker
         run: python main.py
