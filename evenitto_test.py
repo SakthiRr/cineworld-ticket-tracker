@@ -1,24 +1,7 @@
 import requests
-import json
-from bs4 import BeautifulSoup
+import re
 
 URL = "https://evenitto.com/gb/en/movies/king?city=london"
-
-
-def inspect(data):
-    if isinstance(data, dict):
-        if data.get("@type") == "Event":
-            print("\nEVENT:", data.get("name"))
-            print("DATE:", data.get("startDate"))
-            print("VENUE:", data.get("location"))
-            print("URL:", data.get("url"))
-
-        for value in data.values():
-            inspect(value)
-
-    elif isinstance(data, list):
-        for item in data:
-            inspect(item)
 
 
 def test_evenitto_page():
@@ -28,24 +11,32 @@ def test_evenitto_page():
         timeout=30
     )
 
+    html = response.text
+
     print("STATUS:", response.status_code)
-    print("PAGE SIZE:", len(response.text))
+    print("PAGE SIZE:", len(html))
 
-    soup = BeautifulSoup(response.text, "html.parser")
+    patterns = [
+        r'"name"\s*:\s*"King"',
+        r'"title"\s*:\s*"King"',
+        r'"startDate"\s*:\s*"[^"]+"',
+        r'"venue"\s*:\s*"[^"]+"',
+        r'"screening"\s*:\s*"[^"]+"',
+        r'"bookingUrl"\s*:\s*"[^"]+"',
+        r'"eventUrl"\s*:\s*"[^"]+"'
+    ]
 
-    scripts = soup.find_all(
-        "script",
-        type="application/ld+json"
-    )
+    for pattern in patterns:
+        matches = re.findall(pattern, html, re.IGNORECASE)
 
-    print("JSON-LD BLOCKS:", len(scripts))
+        print("\nPATTERN:", pattern)
+        print("COUNT:", len(matches))
 
-    for script in scripts:
-        try:
-            data = json.loads(script.string or script.get_text())
-            inspect(data)
-        except Exception:
-            continue
+        for match in matches[:15]:
+            print(match)
+
+    print("\nNEXT.JS DATA MARKERS:")
+    print("__next_f occurrences:", html.count("__next_f"))
 
 
 if __name__ == "__main__":
