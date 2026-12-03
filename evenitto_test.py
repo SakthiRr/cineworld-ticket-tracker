@@ -16,20 +16,20 @@ def test_evenitto_page():
     print("STATUS:", response.status_code)
 
     patterns = [
-        r'"venueId"\s*:\s*"[^"]+"',
-        r'"venue"\s*:\s*\{',
-        r'"startsAt"\s*:\s*"[^"]+"',
-        r'"bookingUrl"\s*:\s*"[^"]+"',
-        r'"screeningId"\s*:\s*"[^"]+"',
-        r'"movieId"\s*:\s*"[^"]+"'
+        r'api/[a-z]{2}/[a-z]{2}/[^"\\ ]+',
+        r'"[^"]*screen[^"]*"',
+        r'"[^"]*venue[^"]*"',
+        r'"[^"]*film[^"]*"',
+        r'"[^"]*show[^"]*"'
     ]
 
     for pattern in patterns:
         matches = re.findall(pattern, html, re.IGNORECASE)
+
         print("\nPATTERN:", pattern)
         print("COUNT:", len(matches))
 
-        for match in matches[:5]:
+        for match in matches[:15]:
             print(match)
 
 
