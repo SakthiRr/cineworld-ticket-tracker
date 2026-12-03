@@ -1,39 +1,27 @@
 import requests
-from html.parser import HTMLParser
+import re
 
+url = "https://evenitto.com/gb/en/movies/king?city=london"
 
-class PageParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = []
+response = requests.get(
+    url,
+    headers={"User-Agent": "Mozilla/5.0"},
+    timeout=30
+)
 
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        href = attrs.get("href", "")
+print("STATUS:", response.status_code)
 
-        if href and ("cineworld" in href.lower() or "/api/out/" in href):
-            self.links.append(href)
+patterns = [
+    r"https?[^\"'\s<>]*cineworld[^\"'\s<>]*",
+    r"/order/showtimes/[^\"'\s<>]*",
+    r"sessionId.{0,100}",
+    r"cinemaId.{0,100}"
+]
 
+for pattern in patterns:
+    matches = re.findall(pattern, response.text, re.IGNORECASE)
+    print("\nPATTERN:", pattern)
+    print("MATCHES:", len(matches))
 
-def test_evenitto_page():
-    url = "https://evenitto.com/gb/en/movies/king?city=london"
-
-    response = requests.get(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
-
-    print("STATUS:", response.status_code)
-
-    parser = PageParser()
-    parser.feed(response.text)
-
-    print("MATCHING LINKS:", len(parser.links))
-
-    for link in parser.links[:10]:
-        print(link)
-
-
-if __name__ == "__main__":
-    test_evenitto_page()
+    for match in matches[:10]:
+        print(match)
