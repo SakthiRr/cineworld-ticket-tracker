@@ -13,30 +13,17 @@ def test_evenitto_page():
 
     html = response.text
 
+    matches = list(re.finditer(r'"name"\s*:\s*"King"', html))
+
     print("STATUS:", response.status_code)
-    print("PAGE SIZE:", len(html))
+    print("EXACT KING ENTRIES:", len(matches))
 
-    patterns = [
-        r'"name"\s*:\s*"King"',
-        r'"title"\s*:\s*"King"',
-        r'"startDate"\s*:\s*"[^"]+"',
-        r'"venue"\s*:\s*"[^"]+"',
-        r'"screening"\s*:\s*"[^"]+"',
-        r'"bookingUrl"\s*:\s*"[^"]+"',
-        r'"eventUrl"\s*:\s*"[^"]+"'
-    ]
+    for number, match in enumerate(matches, 1):
+        start = max(0, match.start() - 1500)
+        end = min(len(html), match.end() + 3000)
 
-    for pattern in patterns:
-        matches = re.findall(pattern, html, re.IGNORECASE)
-
-        print("\nPATTERN:", pattern)
-        print("COUNT:", len(matches))
-
-        for match in matches[:15]:
-            print(match)
-
-    print("\nNEXT.JS DATA MARKERS:")
-    print("__next_f occurrences:", html.count("__next_f"))
+        print(f"\n========== KING ENTRY {number} ==========")
+        print(html[start:end])
 
 
 if __name__ == "__main__":
