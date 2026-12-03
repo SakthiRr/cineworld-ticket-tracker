@@ -5,90 +5,132 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 
-URL = (
+PAGE_URL = (
     "https://web.cineworld.co.uk/"
     "order/showtimes/118-70727/seats"
-    "?utm_source=evenitto&utm_medium=referral"
 )
+
+KEYWORDS = [
+    "seat",
+    "showtime",
+    "availability",
+    "reservation",
+    "layout",
+    "ticket",
+    "graphql",
+    "api/",
+    "booking"
+]
+
+
+def show_matches(filename, content):
+    lower = content.lower()
+    found = False
+
+    for keyword in KEYWORDS:
+        positions = [
+            match.start()
+            for match in re.finditer(
+                re.escape(keyword), lower
+            )
+        ]
+
+        if positions:
+            if not found:
+                print("\n" + "=" * 60)
+                print("FILE:", filename)
+                found = True
+
+            print(
+                "\nKEYWORD:",
+                keyword,
+                "| MATCHES:",
+                len(positions)
+            )
+
+            for position in positions[:3]:
+                start = max(0, position - 180)
+                end = min(len(content), position + 350)
+
+                print(content[start:end].replace("\n", " ")[:550])
 
 
 def main():
-    response = requests.get(
-        URL,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            )
-        },
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0"
+    })
+
+    response = session.get(
+        PAGE_URL,
         timeout=30
     )
 
-    print("STATUS:", response.status_code)
-    print("HTML SIZE:", len(response.text))
+    print("PAGE STATUS:", response.status_code)
 
     soup = BeautifulSoup(response.text, "html.parser")
 
-    print("\nJAVASCRIPT FILES:")
-
-    scripts = soup.find_all("script", src=True)
-
-    for script in scripts:
-        print(urljoin(URL, script["src"]))
-
-    print("\nEMBEDDED DATA SCRIPTS:")
-
-    for script in soup.find_all("script"):
-        script_id = script.get("id", "")
-        script_text = script.string or script.get_text()
-
-        if script_id or script_text.strip():
-            print(
-                "ID:", script_id,
-                "| TYPE:", script.get("type", ""),
-                "| LENGTH:", len(script_text)
-            )
-
-            if script_id == "__NEXT_DATA__":
-                print("NEXT DATA PREVIEW:")
-                print(script_text[:2000])
-
-    print("\nKEYWORD COUNTS IN HTML:")
-
-    keywords = [
-        "seat",
-        "seat-picker",
-        "showtime",
-        "showId",
-        "sessionId",
-        "availability",
-        "api/",
-        "__NEXT_DATA__",
-        "pageProps",
-        "prerenderReady"
+    scripts = [
+        urljoin(PAGE_URL, script["src"])
+        for script in soup.find_all("script", src=True)
     ]
 
-    html_lower = response.text.lower()
+    print("JAVASCRIPT FILES FOUND:", len(scripts))
 
-    for keyword in keywords:
-        print(keyword, ":", html_lower.count(keyword.lower()))
+    build_match = re.search(
+        r'"buildId":"([^"]+)"',
+        response.text
+    )
 
-    print("\nHTML MATCHING CONTEXT:")
+    if build_match:
+        build_id = build_match.group(1)
 
-    for keyword in ["seat", "showtime", "api/"]:
-        matches = list(
-            re.finditer(re.escape(keyword), html_lower)
+        manifest_url = (
+            "https://web.cineworld.co.uk/"
+            f"_next/static/{build_id}/_buildManifest.js"
         )
 
-        for match in matches[:3]:
-            start = max(0, match.start() - 200)
-            end = min(len(response.text), match.end() + 400)
+        print("\nCHECKING BUILD MANIFEST")
 
-            print("\n---", keyword, "---")
-            print(response.text[start:end])
+        manifest = session.get(
+            manifest_url,
+            timeout=30
+        )
 
-    print("\nDIAGNOSTIC COMPLETE")
+        print("MANIFEST STATUS:", manifest.status_code)
+
+        if manifest.status_code == 200:
+            show_matches(
+                "BUILD MANIFEST",
+                manifest.text
+            )
+
+    print("\nSCANNING JAVASCRIPT FILES")
+
+    for index, script_url in enumerate(scripts, 1):
+        try:
+            js = session.get(
+                script_url,
+                timeout=30
+            )
+
+            print(
+                f"\n[{index}/{len(scripts)}]",
+                js.status_code,
+                "SIZE:",
+                len(js.text)
+            )
+
+            if js.status_code == 200:
+                show_matches(
+                    script_url.split("/")[-1],
+                    js.text
+                )
+
+        except requests.RequestException as error:
+            print("DOWNLOAD ERROR:", error)
+
+    print("\nJAVASCRIPT SCAN COMPLETE")
 
 
 if __name__ == "__main__":
