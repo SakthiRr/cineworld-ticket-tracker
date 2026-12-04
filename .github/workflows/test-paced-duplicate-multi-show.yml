@@ -1,16 +1,28 @@
 
-name: Cineworld 100 Screening Test
+name: Cineworld Production Tracker
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 */4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cineworld-production-tracker
+  cancel-in-progress: false
 
 jobs:
-  test-100-screenings:
+  cineworld-tracker:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -20,13 +32,24 @@ jobs:
       - name: Install dependencies
         run: pip install beautifulsoup4 curl_cffi
 
-      - name: Run 100 screening test
-        run: python paced_duplicate_multi_show_test.py
+      - name: Run production tracker
+        run: python production_tracker.py
 
-      - name: Upload test results
+      - name: Save tracking history
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Cineworld seat tracking history"
+            git push
+          fi
+
+      - name: Upload tracking report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cineworld-100-screening-test
-          path: seat_movement_100_test.json
+          name: cineworld-tracking-report
+          path: data/
           if-no-files-found: ignore
