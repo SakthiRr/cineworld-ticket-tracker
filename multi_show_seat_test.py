@@ -127,7 +127,16 @@ def main():
                     "Retry-After:",
                     seat_response.headers.get("Retry-After", "Not provided")
                 )
+
                 print("Rate limit reached. Stopping further requests.")
+                print("Response headers:")
+
+                for key, value in seat_response.headers.items():
+                    if "rate" in key.lower() or "retry" in key.lower():
+                        print(key, ":", value)
+
+                print("Response body:", seat_response.text[:1000])
+
                 failed += 1
                 rate_limited = True
                 break
