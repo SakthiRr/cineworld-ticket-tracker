@@ -8,7 +8,7 @@ from curl_cffi import requests
 HOME_URL = "https://web.cineworld.co.uk/"
 API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 TARGET_DATE = "2026-12-24"
-TEST_LIMIT = 5
+TEST_LIMIT = 25
 
 def main():
     session = requests.Session(impersonate="chrome")
