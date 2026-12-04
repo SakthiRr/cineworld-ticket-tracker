@@ -1,0 +1,32 @@
+
+name: Cineworld 100 Screening Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-100-screenings:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4 curl_cffi
+
+      - name: Run 100 screening test
+        run: python paced_duplicate_multi_show_test.py
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineworld-100-screening-test
+          path: seat_movement_100_test.json
+          if-no-files-found: ignore
