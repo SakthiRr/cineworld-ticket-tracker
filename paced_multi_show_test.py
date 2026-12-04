@@ -13,7 +13,7 @@ API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 TARGET_DATE = "2026-12-24"
 
 START_INDEX = 10
-TEST_LIMIT = 20
+TEST_LIMIT = 40
 REQUEST_INTERVAL = 10
 BETWEEN_COLLECTIONS_WAIT = 60
 
