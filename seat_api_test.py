@@ -59,6 +59,8 @@ def main():
     print("\nSEAT COUNTS")
     print("-" * 30)
     print("Total detected:", len(seats))
+    print("\nFIRST 3 SEAT RECORDS")
+    print(json.dumps(seats[:3], indent=2))
 
     counts = Counter(
         str(seat.get("status", "Unknown"))
