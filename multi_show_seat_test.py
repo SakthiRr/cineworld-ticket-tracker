@@ -8,7 +8,7 @@ from curl_cffi import requests
 HOME_URL = "https://web.cineworld.co.uk/"
 API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 TARGET_DATE = "2026-12-24"
-TEST_LIMIT = 25
+TEST_LIMIT = 125
 
 def main():
     session = requests.Session(impersonate="chrome")
@@ -150,7 +150,7 @@ def main():
             print("Request error:", type(error).__name__)
             failed += 1
 
-        time.sleep(0.5)
+        time.sleep(1.0)
 
     print("\n" + "=" * 45)
     print("MULTI-SCREEN TEST SUMMARY")
