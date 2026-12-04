@@ -41,6 +41,7 @@ def get_token(session):
         token = data["props"]["pageProps"]["environment"]["gasToken"]
         print("Guest token obtained. Value hidden.")
         return token
+
     except (ValueError, KeyError, TypeError):
         print("Guest token unavailable.")
         return None
@@ -302,9 +303,7 @@ def main():
             print("Showtime ID:", show["showtime_id"])
 
             if index > 1:
-                print(
-                    f"Waiting {REQUEST_INTERVAL} seconds..."
-                )
+                print(f"Waiting {REQUEST_INTERVAL} seconds...")
                 time.sleep(REQUEST_INTERVAL)
 
             try:
