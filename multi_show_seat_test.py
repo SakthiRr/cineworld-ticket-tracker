@@ -10,6 +10,7 @@ API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 TARGET_DATE = "2026-12-24"
 TEST_LIMIT = 125
 
+
 def main():
     session = requests.Session(impersonate="chrome")
 
@@ -45,7 +46,6 @@ def main():
         "Referer": "https://web.cineworld.co.uk/",
     }
 
-    # Discover cinemas
     response = session.get(
         API_BASE + "sites",
         headers=headers,
@@ -59,7 +59,6 @@ def main():
     sites = response.json().get("sites", [])
     shows = []
 
-    # Discover King screenings
     for site in sites:
         site_id = str(site.get("id", "")).zfill(3)
 
@@ -102,8 +101,9 @@ def main():
 
     successful = 0
     failed = 0
+    tested = 0
+    rate_limited = False
 
-    # Request individual seat maps
     for index, show in enumerate(selected, start=1):
         show_id = show["showtime_id"]
 
@@ -120,6 +120,17 @@ def main():
             )
 
             print("HTTP status:", seat_response.status_code)
+            tested += 1
+
+            if seat_response.status_code == 429:
+                print(
+                    "Retry-After:",
+                    seat_response.headers.get("Retry-After", "Not provided")
+                )
+                print("Rate limit reached. Stopping further requests.")
+                failed += 1
+                rate_limited = True
+                break
 
             if seat_response.status_code != 200:
                 failed += 1
@@ -149,16 +160,20 @@ def main():
         except Exception as error:
             print("Request error:", type(error).__name__)
             failed += 1
+            tested += 1
 
         time.sleep(1.0)
 
     print("\n" + "=" * 45)
     print("MULTI-SCREEN TEST SUMMARY")
     print("Discovered:", len(shows))
-    print("Tested:", len(selected))
+    print("Selected:", len(selected))
+    print("Actually tested:", tested)
     print("Successful seat maps:", successful)
     print("Failed seat maps:", failed)
+    print("Rate limited:", rate_limited)
     print("RESULT: MULTI-SCREEN TEST COMPLETE")
+
 
 if __name__ == "__main__":
     main()
