@@ -1,0 +1,24 @@
+
+name: Cineworld Paced Multi-Show Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-paced-multi-show:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4 curl_cffi
+
+      - name: Run paced multi-show test
+        run: python paced_multi_show_test.py
