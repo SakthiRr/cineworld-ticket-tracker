@@ -2,6 +2,7 @@
 import json
 import time
 from datetime import datetime, timezone
+from collections import Counter
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
@@ -12,7 +13,7 @@ API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 TARGET_DATE = "2026-12-24"
 
 START_INDEX = 10
-TEST_LIMIT = 125
+TEST_LIMIT = 100
 REQUEST_INTERVAL = 10
 BETWEEN_COLLECTIONS_WAIT = 60
 
@@ -20,277 +21,219 @@ OUTPUT_FILE = "seat_movement_100_test.json"
 
 
 def get_token(session):
+    print("Fetching Cineworld guest token...")
+
     response = session.get(HOME_URL, timeout=30)
     print("Homepage HTTP status:", response.status_code)
-    response.raise_for_status()
+
+    if response.status_code not in (200, 404):
+        return None
 
     soup = BeautifulSoup(response.text, "html.parser")
     script = soup.select_one("script#__NEXT_DATA__")
 
     if not script:
-        raise RuntimeError("Could not find __NEXT_DATA__")
+        print("Page data not found.")
+        return None
 
-    data = json.loads(script.string or script.get_text())
-    token = (
-        data.get("props", {})
-        .get("pageProps", {})
-        .get("environment", {})
-        .get("gasToken")
-    )
+    try:
+        data = json.loads(script.string or script.get_text())
+        token = data["props"]["pageProps"]["environment"]["gasToken"]
+        print("Guest token obtained. Value hidden.")
+        return token
 
-    if not token:
-        raise RuntimeError("Guest token not found")
-
-    print("Guest token obtained. Value hidden.")
-    return token
+    except (ValueError, KeyError, TypeError):
+        print("Guest token unavailable.")
+        return None
 
 
-def get_headers(token):
-    return {
-        "Authorization": f"Bearer {token}",
-        "Connect-Region-Code": "GB",
-        "Accept": "application/json",
-        "Origin": "https://web.cineworld.co.uk",
-        "Referer": "https://web.cineworld.co.uk/",
-    }
-
-
-def discover_shows(session, token):
-    headers = get_headers(token)
+def discover_shows(session, headers):
+    print("\nDiscovering Cineworld screenings...")
 
     response = session.get(
         API_BASE + "sites",
         headers=headers,
-        timeout=30,
+        timeout=30
     )
+
     print("Cinema API HTTP status:", response.status_code)
-    response.raise_for_status()
 
-    data = response.json()
+    if response.status_code != 200:
+        return []
 
-    if isinstance(data, list):
-        sites = data
-    else:
-        sites = data.get("sites", [])
-
+    sites = response.json().get("sites", [])
     shows = []
-    failed = 0
+    seen_ids = set()
 
     for site in sites:
-        site_id = site.get("id") or site.get("siteId")
-        cinema = site.get("name") or site.get("siteName", "Unknown")
-
-        if not site_id:
-            continue
-
-        url = (
-            API_BASE
-            + f"showtimes/by-business-date/{TARGET_DATE}"
-            + f"?siteIds={site_id}"
-        )
+        site_id = str(site.get("id", "")).zfill(3)
 
         try:
             result = session.get(
-                url,
+                API_BASE + f"showtimes/by-business-date/{TARGET_DATE}",
+                params={"siteIds": site_id},
                 headers=headers,
-                timeout=30,
+                timeout=30
             )
-            result.raise_for_status()
-            show_data = result.json()
 
-            if isinstance(show_data, list):
-                screenings = show_data
-            else:
-                screenings = show_data.get("showtimes", [])
+            if result.status_code != 200:
+                print("Discovery failed for cinema:", site_id)
+                continue
 
-            for show in screenings:
-                film = show.get("film", {})
-                title = film.get("title", "")
+            payload = result.json()
 
-                if "king" not in title.lower():
-                    continue
+            films = {
+                film.get("id"): film.get("title", {}).get("text", "")
+                for film in payload.get("relatedData", {}).get("films", [])
+            }
 
-                show_id = show.get("id") or show.get("showtimeId")
+            for show in payload.get("showtimes", []):
+                film_name = films.get(show.get("filmId"), "")
+                show_id = show.get("id")
 
-                if not show_id:
-                    continue
+                if (
+                    "king" in film_name.lower()
+                    and show_id
+                    and show_id not in seen_ids
+                ):
+                    seen_ids.add(show_id)
 
-                shows.append({
-                    "cinema": cinema,
-                    "showtime_id": show_id,
-                    "film": title,
-                    "starts_at": (
-                        show.get("startsAt")
-                        or show.get("starts_at")
-                    ),
-                })
+                    shows.append({
+                        "cinema": site.get("name", {}).get("text", "Unknown"),
+                        "showtime_id": show_id,
+                        "film": film_name
+                    })
 
         except Exception as error:
-            failed += 1
-            print(f"Discovery failed for {cinema}: {error}")
+            print("Discovery error:", type(error).__name__)
 
-    unique = {}
-    for show in shows:
-        unique[show["showtime_id"]] = show
-
-    shows = list(unique.values())
-
-    print("\nKing screenings discovered:", len(shows))
-    print("Failed cinema requests:", failed)
+        time.sleep(0.2)
 
     return shows
 
 
-def fetch_seats(session, token, show):
+def collect_snapshot(session, headers, show, collection_number):
     show_id = show["showtime_id"]
 
     response = session.get(
         API_BASE + f"showtimes/{show_id}/seat-availability",
-        headers=get_headers(token),
-        timeout=30,
+        headers=headers,
+        timeout=30
     )
 
     print("HTTP status:", response.status_code)
 
     if response.status_code == 429:
-        print("CLOUDFLARE RATE LIMIT. STOPPING.")
-        return None, True
+        print("CLOUDFLARE RATE LIMIT DETECTED")
+        print("Retry-After:", response.headers.get("Retry-After"))
+        print("Response:", response.text[:1000])
+        return "RATE_LIMIT", None
 
-    response.raise_for_status()
-    data = response.json()
+    if response.status_code != 200:
+        print("Seat request failed.")
+        return "FAILED", None
 
-    statuses = {}
+    payload = response.json()
+    seats = payload.get("seatAvailabilities", [])
 
-    for seat in data.get("seatAvailabilities", []):
-        seat_id = seat.get("seatId")
-        status = seat.get("status")
+    if not isinstance(seats, list) or not seats:
+        print("No individual seat records returned.")
+        return "FAILED", None
 
-        if seat_id and status:
-            statuses[seat_id] = status
+    seat_statuses = {}
 
-    return {
+    for seat in seats:
+        seat_id = seat.get("seatId") or seat.get("id")
+        status = seat.get("status", "Unknown")
+
+        if seat_id:
+            seat_statuses[str(seat_id)] = status
+
+    if not seat_statuses:
+        print("No usable seat IDs returned.")
+        return "FAILED", None
+
+    counts = Counter(seat_statuses.values())
+
+    record = {
+        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "collection_number": collection_number,
         "cinema": show["cinema"],
         "film": show["film"],
         "showtime_id": show_id,
-        "starts_at": show.get("starts_at"),
-        "collected_at": datetime.now(timezone.utc).isoformat(),
-        "total_seats": len(statuses),
-        "available": sum(
-            1 for s in statuses.values()
-            if s.lower() == "available"
+        "total_seats": len(seat_statuses),
+        "available": counts.get("Available", 0),
+        "sold": counts.get("Sold", 0),
+        "broken": counts.get("Broken", 0),
+        "house": counts.get("House", 0),
+        "cache_status": response.headers.get(
+            "CF-Cache-Status", "Unknown"
         ),
-        "sold": sum(
-            1 for s in statuses.values()
-            if s.lower() == "sold"
-        ),
-        "broken": sum(
-            1 for s in statuses.values()
-            if s.lower() == "broken"
-        ),
-        "house": sum(
-            1 for s in statuses.values()
-            if s.lower() == "house"
-        ),
-        "seat_statuses": statuses,
-    }, False
+        "seat_statuses": seat_statuses
+    }
+
+    print("Total seats:", record["total_seats"])
+    print("Available:", record["available"])
+    print("Sold:", record["sold"])
+    print("Broken:", record["broken"])
+    print("House:", record["house"])
+    print("Cache:", record["cache_status"])
+
+    return "SUCCESS", record
 
 
-def collect(session, token, shows, collection_number):
-    results = {}
-    rate_limited = False
+def compare_snapshots(first, second):
+    old_seats = first["seat_statuses"]
+    new_seats = second["seat_statuses"]
 
-    print(f"\nCOLLECTION {collection_number}")
-    print("=" * 60)
+    common_ids = set(old_seats) & set(new_seats)
 
-    for index, show in enumerate(shows, start=1):
-        print(f"\nSCREENING {index}/{len(shows)}")
-        print("Cinema:", show["cinema"])
-        print("Showtime ID:", show["showtime_id"])
+    newly_sold = []
+    newly_available = []
+    other_changes = []
 
-        try:
-            result, limited = fetch_seats(session, token, show)
+    for seat_id in sorted(common_ids):
+        old_status = old_seats[seat_id]
+        new_status = new_seats[seat_id]
 
-            if limited:
-                rate_limited = True
-                break
-
-            results[show["showtime_id"]] = result
-
-            print(
-                "Seats:", result["total_seats"],
-                "| Available:", result["available"],
-                "| Sold:", result["sold"],
-            )
-
-        except Exception as error:
-            print("Request failed:", error)
-
-        if index < len(shows):
-            print(f"Waiting {REQUEST_INTERVAL} seconds...")
-            time.sleep(REQUEST_INTERVAL)
-
-    return results, rate_limited
-
-
-def compare_collections(first, second):
-    newly_sold = 0
-    newly_available = 0
-    other_changes = 0
-    seats_compared = 0
-
-    print("\nSEAT MOVEMENT COMPARISON")
-    print("=" * 60)
-
-    for show_id, first_data in first.items():
-        second_data = second.get(show_id)
-
-        if not second_data:
+        if old_status == new_status:
             continue
 
-        old = first_data["seat_statuses"]
-        new = second_data["seat_statuses"]
+        change = {
+            "seat_id": seat_id,
+            "old_status": old_status,
+            "new_status": new_status
+        }
 
-        common = set(old) & set(new)
+        if old_status == "Available" and new_status == "Sold":
+            newly_sold.append(change)
 
-        sold = 0
-        available = 0
-        other = 0
+        elif old_status == "Sold" and new_status == "Available":
+            newly_available.append(change)
 
-        for seat_id in common:
-            old_status = old[seat_id].lower()
-            new_status = new[seat_id].lower()
+        else:
+            other_changes.append(change)
 
-            if old_status == new_status:
-                continue
+    return {
+        "compared_seats": len(common_ids),
+        "newly_sold": newly_sold,
+        "newly_available": newly_available,
+        "other_changes": other_changes,
+        "unmatched_first_snapshot": len(set(old_seats) - set(new_seats)),
+        "unmatched_second_snapshot": len(set(new_seats) - set(old_seats))
+    }
 
-            if old_status == "available" and new_status == "sold":
-                sold += 1
-            elif old_status == "sold" and new_status == "available":
-                available += 1
-            else:
-                other += 1
 
-        seats_compared += len(common)
-        newly_sold += sold
-        newly_available += available
-        other_changes += other
-
-        print(
-            first_data["cinema"], "-", show_id,
-            "| Seats compared:", len(common),
-            "| Newly Sold:", sold,
-            "| Newly Available:", available,
-            "| Other changes:", other,
-        )
-
-    print("\nTOTAL SEATS COMPARED:", seats_compared)
-    print("Newly Sold:", newly_sold)
-    print("Newly Available:", newly_available)
-    print("Other status changes:", other_changes)
+def save_output(output):
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        json.dump(output, file, indent=2, ensure_ascii=False)
 
 
 def main():
-    print("CINEWORLD 100-SCREENING MOVEMENT TEST")
+    session = requests.Session(impersonate="chrome")
+
+    print("=" * 60)
+    print("CINEWORLD 100-SCREENING SEAT MOVEMENT TEST")
     print("DATE:", TARGET_DATE)
     print("START INDEX:", START_INDEX)
     print("SCREENINGS:", TEST_LIMIT)
@@ -299,64 +242,161 @@ def main():
     print("MODE: NORMAL")
     print("=" * 60)
 
-    session = requests.Session(impersonate="chrome")
-
-    first = {}
-    second = {}
-    limited_first = False
-    limited_second = False
-
     try:
         token = get_token(session)
-        shows = discover_shows(session, token)
+
+        if not token:
+            print("Unable to obtain guest token. Stopping.")
+            return
+
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Connect-Region-Code": "GB",
+            "Accept": "application/json",
+            "Origin": "https://web.cineworld.co.uk",
+            "Referer": "https://web.cineworld.co.uk/"
+        }
+
+        shows = discover_shows(session, headers)
+
+        print("\nKing screenings discovered:", len(shows))
 
         selected = shows[START_INDEX:START_INDEX + TEST_LIMIT]
 
-        print("\nSelected screenings:", len(selected))
+        print("Selected screenings:", len(selected))
 
-        if not selected:
-            raise RuntimeError("No screenings selected")
-
-        first, limited_first = collect(
-            session, token, selected, 1
-        )
-
-        if not limited_first:
-            print(
-                f"\nWaiting {BETWEEN_COLLECTIONS_WAIT} seconds "
-                "before collection 2..."
-            )
-            time.sleep(BETWEEN_COLLECTIONS_WAIT)
-
-            second, limited_second = collect(
-                session, token, selected, 2
-            )
-
-        if first and second:
-            compare_collections(first, second)
+        if len(selected) < TEST_LIMIT:
+            print("Not enough screenings found. Stopping.")
+            return
 
         output = {
             "target_date": TARGET_DATE,
-            "start_index": START_INDEX,
-            "test_limit": TEST_LIMIT,
-            "request_interval": REQUEST_INTERVAL,
-            "between_collections_wait": BETWEEN_COLLECTIONS_WAIT,
-            "first_collection": list(first.values()),
-            "second_collection": list(second.values()),
-            "rate_limited": limited_first or limited_second,
+            "started_at": datetime.now(timezone.utc).isoformat(),
+            "screenings": [],
+            "rate_limited": False
         }
 
-        with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-            json.dump(output, file, indent=2)
+        first_snapshots = {}
+        second_snapshots = {}
 
-        print("\nFINAL SUMMARY")
+        for collection_number in (1, 2):
+
+            print("\n" + "=" * 60)
+            print("COLLECTION", collection_number, "OF 2")
+            print("=" * 60)
+
+            if collection_number == 2:
+                print(
+                    f"\nWaiting {BETWEEN_COLLECTIONS_WAIT} seconds "
+                    "before the second collection..."
+                )
+                time.sleep(BETWEEN_COLLECTIONS_WAIT)
+
+            for index, show in enumerate(selected, start=1):
+
+                print("\n" + "-" * 50)
+                print(
+                    f"COLLECTION {collection_number} - "
+                    f"SCREENING {index}/{len(selected)}"
+                )
+                print("Cinema:", show["cinema"])
+                print("Film:", show["film"])
+                print("Showtime ID:", show["showtime_id"])
+
+                if index > 1:
+                    print(f"Waiting {REQUEST_INTERVAL} seconds...")
+                    time.sleep(REQUEST_INTERVAL)
+
+                try:
+                    status, record = collect_snapshot(
+                        session,
+                        headers,
+                        show,
+                        collection_number
+                    )
+
+                except Exception as error:
+                    print("Request error:", type(error).__name__)
+                    status, record = "FAILED", None
+
+                if status == "RATE_LIMIT":
+                    output["rate_limited"] = True
+                    break
+
+                if status != "SUCCESS":
+                    continue
+
+                if collection_number == 1:
+                    first_snapshots[show["showtime_id"]] = record
+                else:
+                    second_snapshots[show["showtime_id"]] = record
+
+            if output["rate_limited"]:
+                print("Stopping immediately because of rate limiting.")
+                break
+
+        print("\n" + "=" * 60)
+        print("SEAT MOVEMENT COMPARISON")
         print("=" * 60)
-        print("First collection:", len(first))
-        print("Second collection:", len(second))
-        print("Screenings compared:", len(set(first) & set(second)))
+
+        total_compared = 0
+        total_newly_sold = 0
+        total_newly_available = 0
+        total_other_changes = 0
+
+        for show in selected:
+            show_id = show["showtime_id"]
+
+            first = first_snapshots.get(show_id)
+            second = second_snapshots.get(show_id)
+
+            if not first or not second:
+                print("\n", show["cinema"], "-", show_id)
+                print("Comparison unavailable: missing snapshot.")
+                continue
+
+            comparison = compare_snapshots(first, second)
+
+            output["screenings"].append({
+                "cinema": show["cinema"],
+                "film": show["film"],
+                "showtime_id": show_id,
+                "first_snapshot": first,
+                "second_snapshot": second,
+                "comparison": comparison
+            })
+
+            total_compared += comparison["compared_seats"]
+            total_newly_sold += len(comparison["newly_sold"])
+            total_newly_available += len(comparison["newly_available"])
+            total_other_changes += len(comparison["other_changes"])
+
+            print("\n", show["cinema"], "-", show_id)
+            print("Seats compared:", comparison["compared_seats"])
+            print("Newly Sold:", len(comparison["newly_sold"]))
+            print("Newly Available:", len(comparison["newly_available"]))
+            print("Other changes:", len(comparison["other_changes"]))
+
+        output["finished_at"] = datetime.now(timezone.utc).isoformat()
+        save_output(output)
+
+        print("\n" + "=" * 60)
+        print("FINAL SUMMARY")
+        print("=" * 60)
+        print("First collection:", len(first_snapshots))
+        print("Second collection:", len(second_snapshots))
+        print("Screenings compared:", len(output["screenings"]))
+        print("Individual seats compared:", total_compared)
+        print("Newly Sold:", total_newly_sold)
+        print("Newly Available:", total_newly_available)
+        print("Other status changes:", total_other_changes)
         print("Rate limited:", output["rate_limited"])
         print("Output file:", OUTPUT_FILE)
-        print("RESULT: TEST FINISHED")
+
+        if output["rate_limited"]:
+            print("RESULT: STOPPED DUE TO RATE LIMIT")
+        else:
+            print("RESULT: TEST FINISHED")
 
     finally:
         session.close()
