@@ -3,7 +3,7 @@ import json
 import time
 from collections import Counter
 from bs4 import BeautifulSoup
-from curl_cffi import requests
+from curl_cffi import request
 
 HOME_URL = "https://web.cineworld.co.uk/"
 API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
