@@ -2,8 +2,6 @@
 name: Cineworld Ticket Tracker
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 jobs:
