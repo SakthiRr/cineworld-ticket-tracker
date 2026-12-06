@@ -1,0 +1,43 @@
+
+name: Cineworld Seat Change Analyzer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyze-seats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run seat change analyzer
+        run: python cineworld_seat_change_analyzer.py
+
+      - name: Commit analysis reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports/live/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Cineworld seat change reports"
+            git push
+          else
+            echo "No report changes to commit."
+          fi
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineworld-seat-change-reports
+          path: data/reports/live/
