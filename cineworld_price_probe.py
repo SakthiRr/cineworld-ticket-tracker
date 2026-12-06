@@ -10,7 +10,7 @@ HOME_URL = "https://web.cineworld.co.uk/"
 API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 
 # A showtime from our successful multi-movie capture
-SHOWTIME_ID = "023-320317"
+SHOWTIME_ID = "030-228742"
 
 OUTPUT_DIR = Path("data/pricing")
 OUTPUT_FILE = OUTPUT_DIR / f"{SHOWTIME_ID}.json"
