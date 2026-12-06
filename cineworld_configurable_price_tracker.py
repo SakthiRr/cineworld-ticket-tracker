@@ -12,7 +12,7 @@ from curl_cffi import requests
 HOME_URL = "https://web.cineworld.co.uk/"
 API_BASE = "https://digital-api.cineworld.co.uk/ocapi/v1/"
 
-CONFIG_FILE = Paths("tracking/movies.json")
+CONFIG_FILE = Path("tracking/movies.json")
 OUTPUT_DIR = Path("data/pricing/live")
 OUTPUT_FILE = OUTPUT_DIR / "price_history.jsonl"
 FAILURE_FILE = OUTPUT_DIR / "price_failures.jsonl"
