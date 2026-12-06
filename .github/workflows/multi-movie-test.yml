@@ -1,0 +1,55 @@
+
+name: Cineworld - Multi-Movie Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cineworld-multi-movie-test
+  cancel-in-progress: false
+
+jobs:
+  multi-movie-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install beautifulsoup4 curl_cffi
+
+      - name: Run multi-movie test
+        run: |
+          python cineworld_multi_movie_test.py
+
+      - name: Save test data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/realtime/multi_movie/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Cineworld multi-movie test snapshots"
+            git push
+          fi
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineworld-multi-movie-test-results
+          path: data/realtime/multi_movie/
+          if-no-files-found: ignore
