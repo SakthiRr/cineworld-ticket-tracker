@@ -4,7 +4,7 @@ name: Cineworld Configurable Seat Tracker
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0,30 * * * *"
+    - cron: "17,47 * * * *"
 
 permissions:
   contents: write
