@@ -1,0 +1,3130 @@
+{
+  "showtime_id": "030-228742",
+  "tested_at": "2026-12-06T16:19:17.047532+00:00",
+  "http_status": 200,
+  "response": {
+    "ticketPrices": [
+      {
+        "ticketTypeId": "030-0001",
+        "price": {
+          "valueIncludingTax": 10.99,
+          "valueExcludingTax": 9.16,
+          "tax": 1.83
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 201,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0001",
+        "price": {
+          "valueIncludingTax": 9.89,
+          "valueExcludingTax": 8.24,
+          "tax": 1.65
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 201,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 1.1,
+            "valueExcludingTax": 0.92,
+            "tax": 0.18
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0003",
+        "price": {
+          "valueIncludingTax": 9.99,
+          "valueExcludingTax": 8.32,
+          "tax": 1.66
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 203,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0003",
+        "price": {
+          "valueIncludingTax": 8.99,
+          "valueExcludingTax": 7.5,
+          "tax": 1.49
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 203,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 1.0,
+            "valueExcludingTax": 0.82,
+            "tax": 0.17
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0004",
+        "price": {
+          "valueIncludingTax": 9.99,
+          "valueExcludingTax": 8.32,
+          "tax": 1.66
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 204,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0004",
+        "price": {
+          "valueIncludingTax": 8.99,
+          "valueExcludingTax": 7.5,
+          "tax": 1.49
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 204,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 1.0,
+            "valueExcludingTax": 0.82,
+            "tax": 0.17
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0007",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "Unlimited",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 205,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0007",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "Unlimited",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 205,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0146",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "Premium Unl 2D",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 206,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0146",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "Premium Unl 2D",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 206,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0164",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "VIT01",
+          "VITA1",
+          "VIT02"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 217,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0169",
+        "price": {
+          "valueIncludingTax": 2.5,
+          "valueExcludingTax": 2.08,
+          "tax": 0.42
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "VIT01",
+          "VITA1",
+          "VIT02"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 218,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0025",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "CEA Card",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 317,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0747",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4000,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0747",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4000,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0747",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 89,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4000,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0748",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4001,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0748",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4001,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0748",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 90,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4001,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0749",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4002,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0749",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4002,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0749",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 91,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4002,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0750",
+        "price": {
+          "valueIncludingTax": 2.0,
+          "valueExcludingTax": 1.67,
+          "tax": 0.33
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4003,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0750",
+        "price": {
+          "valueIncludingTax": 1.8,
+          "valueExcludingTax": 1.5,
+          "tax": 0.3
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4003,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.2,
+            "valueExcludingTax": 0.17,
+            "tax": 0.03
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0750",
+        "price": {
+          "valueIncludingTax": 2.0,
+          "valueExcludingTax": 1.67,
+          "tax": 0.33
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 92,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4003,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0751",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4004,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0751",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4004,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0751",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 93,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Red STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4004,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0777",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4035,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0777",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4035,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0777",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 94,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL WE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4035,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0778",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4036,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0778",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4036,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0778",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 95,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL DI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4036,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0779",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4037,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0779",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4037,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0779",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 96,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL GL Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4037,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0780",
+        "price": {
+          "valueIncludingTax": 2.0,
+          "valueExcludingTax": 1.67,
+          "tax": 0.33
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4038,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0780",
+        "price": {
+          "valueIncludingTax": 1.8,
+          "valueExcludingTax": 1.5,
+          "tax": 0.3
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4038,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.2,
+            "valueExcludingTax": 0.17,
+            "tax": 0.03
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0780",
+        "price": {
+          "valueIncludingTax": 2.0,
+          "valueExcludingTax": 1.67,
+          "tax": 0.33
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 97,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL SI Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4038,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0781",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4039,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0781",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "ThirdPartyMemberCard",
+          "Discount"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4039,
+        "subscriptionId": null,
+        "discountId": "030-0000000269",
+        "discount": {
+          "calculation": {
+            "percentageOff": 10.0,
+            "type": "PercentageOff"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0781",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 98,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": "zUL IRE Pre STD",
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4039,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0695",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "AB2DC",
+          "ADSD3",
+          "ADSPC",
+          "BLA2D",
+          "BLMON",
+          "BPAT1",
+          "BRAT1",
+          "CSA2D",
+          "GBIMX",
+          "INTS2",
+          "INTS3",
+          "KPA2D",
+          "MGA2D",
+          "MGA4D",
+          "NJA2D",
+          "PBA2D",
+          "RGA2D",
+          "SDA2D",
+          "TCA2D",
+          "TH2DC",
+          "XEA2D",
+          "XMAST",
+          "XMTNC",
+          "G42EX"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4701,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0712",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "AP2DC",
+          "BLPRC",
+          "BPPT1",
+          "CSPRC",
+          "KPPRC",
+          "NJPRC",
+          "PBPRC",
+          "RGPRC",
+          "SD4PC",
+          "TCPRC",
+          "XEPRC"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4705,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0917",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "ABOFF",
+          "ADSCM",
+          "BLOFF",
+          "CSOFF",
+          "FAMAD",
+          "KPOFF",
+          "MGOFF",
+          "NJOFF",
+          "TCOFF",
+          "XEOFF"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4751,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0734",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "AB2DM",
+          "ADSD2",
+          "ADSP2",
+          "BLA2M",
+          "CSA2M",
+          "KPA2M",
+          "MGA2M",
+          "NJA2M",
+          "TCA2M",
+          "XEA2M"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 4801,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1157",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "BCFAM"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 5068,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1177",
+        "price": {
+          "valueIncludingTax": 5.0,
+          "valueExcludingTax": 4.17,
+          "tax": 0.83
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "TES05"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 5075,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1183",
+        "price": {
+          "valueIncludingTax": 5.0,
+          "valueExcludingTax": 4.17,
+          "tax": 0.83
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "TES05",
+          "THRR5"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 5081,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0811",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "AUGIN",
+          "AUGRE",
+          "CIN30"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6701,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0818",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "PCOMP",
+          "PCOM2"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6711,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1205",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6751,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0832",
+        "price": {
+          "valueIncludingTax": 5.99,
+          "valueExcludingTax": 4.99,
+          "tax": 1.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "AUG40",
+          "DMTFT",
+          "FLM40",
+          "FML40"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6801,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1060",
+        "price": {
+          "valueIncludingTax": 13.0,
+          "valueExcludingTax": 10.83,
+          "tax": 2.17
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "UNI13"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6972,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1091",
+        "price": {
+          "valueIncludingTax": 14.0,
+          "valueExcludingTax": 11.67,
+          "tax": 2.33
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "HSBC2",
+          "TOTUM",
+          "GROUP",
+          "PIZZA"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 6979,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0045",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": false,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Member",
+          "MemberReward"
+        ],
+        "rewardId": 48,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7101,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": {
+          "calculation": {
+            "specialPrice": 0.0,
+            "type": "SpecialPrice"
+          },
+          "amountSaved": {
+            "valueIncludingTax": 0.0,
+            "valueExcludingTax": 0.0,
+            "tax": 0.0
+          }
+        }
+      },
+      {
+        "ticketTypeId": "030-0064",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "BC001",
+          "BRI01",
+          "CC001",
+          "CC002",
+          "COMP1",
+          "GC001",
+          "GC002",
+          "M4J01",
+          "O2IP6",
+          "RS241",
+          "SB001",
+          "SC001",
+          "SC002",
+          "SP241",
+          "TSR01",
+          "VIP01",
+          "WS001",
+          "WS003",
+          "WS004",
+          "WS005",
+          "WS007",
+          "WS009",
+          "YC001",
+          "COMP2"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7109,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0905",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "ANGCW"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7564,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1085",
+        "price": {
+          "valueIncludingTax": 28.0,
+          "valueExcludingTax": 23.33,
+          "tax": 4.67
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "BRIDG",
+          "BRIDGETJONESCOMP",
+          "TDWP2"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7854,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0979",
+        "price": {
+          "valueIncludingTax": 10.0,
+          "valueExcludingTax": 8.33,
+          "tax": 1.67
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "10TIX",
+          "2FOR1",
+          "2FOR2",
+          "2FOR5",
+          "AGAIN",
+          "FEARS",
+          "FIRST",
+          "HSBC1",
+          "OFFER",
+          "PLUMP",
+          "SEPTS",
+          "THR10"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7856,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1004",
+        "price": {
+          "valueIncludingTax": 12.0,
+          "valueExcludingTax": 10.0,
+          "tax": 2.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "2FOR3",
+          "2FOR4",
+          "VISIT"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7869,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1024",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "ADLX2"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7956,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1059",
+        "price": {
+          "valueIncludingTax": 8.0,
+          "valueExcludingTax": 6.67,
+          "tax": 1.33
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "NCDBB",
+          "REENG",
+          "SCARY",
+          "OCTCW"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7962,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1035",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "FAMEX",
+          "FMLMN",
+          "FMLX4",
+          "FAM25"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7966,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1041",
+        "price": {
+          "valueIncludingTax": 20.0,
+          "valueExcludingTax": 16.67,
+          "tax": 3.33
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "FAM20",
+          "FML20",
+          "FUN20",
+          "JOY20",
+          "THR20"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 7976,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0344",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "CSCMC",
+          "CSCMP",
+          "TEL2D",
+          "TEL50",
+          "VHCO1",
+          "VHCO2",
+          "PICOM"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8313,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0647",
+        "price": {
+          "valueIncludingTax": 3.0,
+          "valueExcludingTax": 2.5,
+          "tax": 0.5
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "TH3DC",
+          "TH3X2"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8456,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1079",
+        "price": {
+          "valueIncludingTax": 1.5,
+          "valueExcludingTax": 1.25,
+          "tax": 0.25
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8466,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0555",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "ADPEX",
+          "CSGWG",
+          "EGBAT",
+          "GTICG",
+          "LLOY2",
+          "SUN25"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8502,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1190",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "BFNO1"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8601,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1144",
+        "price": {
+          "valueIncludingTax": 25.0,
+          "valueExcludingTax": 20.83,
+          "tax": 4.17
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "HSBC3"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 8651,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1195",
+        "price": {
+          "valueIncludingTax": 10.0,
+          "valueExcludingTax": 8.33,
+          "tax": 1.67
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 3.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "TH310"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 9156,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0643",
+        "price": {
+          "valueIncludingTax": 2.5,
+          "valueExcludingTax": 2.08,
+          "tax": 0.42
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 1.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "VIT01",
+          "VIT02",
+          "VITA1"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 9327,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-1149",
+        "price": {
+          "valueIncludingTax": 5.0,
+          "valueExcludingTax": 4.17,
+          "tax": 0.83
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "MAIL5"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 9651,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      },
+      {
+        "ticketTypeId": "030-0437",
+        "price": {
+          "valueIncludingTax": 0.0,
+          "valueExcludingTax": 0.0,
+          "tax": 0.0
+        },
+        "isDefault": true,
+        "bookingFee": {
+          "amountIncludingTax": 0.0
+        },
+        "restrictions": [
+          "Voucher"
+        ],
+        "rewardId": null,
+        "voucherTypeCodes": [
+          "READ1"
+        ],
+        "thirdPartyMemberSchemeId": null,
+        "isShownAsPreviewWhenRestricted": false,
+        "displayPriority": 9907,
+        "subscriptionId": null,
+        "discountId": null,
+        "discount": null
+      }
+    ],
+    "relatedData": {
+      "ticketTypes": [
+        {
+          "type": "Normal",
+          "id": "030-0001",
+          "description": {
+            "text": "Adult",
+            "translations": []
+          },
+          "longDescription": {
+            "text": "This ticket is valid for persons 18 and over.",
+            "translations": []
+          },
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0001",
+          "ticketCode": null,
+          "hoCode": "A000000001"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0003",
+          "description": {
+            "text": "Student",
+            "translations": []
+          },
+          "longDescription": {
+            "text": "This ticket is valid for customers aged 15 to 17, or those aged 18 and over who are in full-time education. Proof of age or student status may be requested when tickets are checked. Standard age restrictions based on film certification also apply.",
+            "translations": []
+          },
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0003",
+          "ticketCode": null,
+          "hoCode": "A000000003"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0004",
+          "description": {
+            "text": "Senior",
+            "translations": []
+          },
+          "longDescription": {
+            "text": "This ticket is valid for all persons of retirement age.",
+            "translations": []
+          },
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0004",
+          "ticketCode": null,
+          "hoCode": "A000000004"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0007",
+          "description": {
+            "text": "Red Unlimited",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0007",
+          "ticketCode": null,
+          "hoCode": "A000000007"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0025",
+          "description": {
+            "text": "CEA",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0032",
+          "ticketCode": null,
+          "hoCode": "A000000034"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0045",
+          "description": {
+            "text": "Loyalty Free Ticket recog",
+            "translations": []
+          },
+          "longDescription": {
+            "text": "Loyalty Free Ticket recognition",
+            "translations": []
+          },
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0049",
+          "ticketCode": null,
+          "hoCode": "A000000052"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0064",
+          "description": {
+            "text": "Comp Freeview",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0072",
+          "ticketCode": null,
+          "hoCode": "A000000084"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0146",
+          "description": {
+            "text": "Black Unlimited",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0264",
+          "ticketCode": null,
+          "hoCode": "A000000319"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0164",
+          "description": {
+            "text": "Vitality Admission 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0308",
+          "ticketCode": null,
+          "hoCode": "A000000365"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0169",
+          "description": {
+            "text": "Vitality Admission 3D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0309",
+          "ticketCode": null,
+          "hoCode": "A000000367"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0344",
+          "description": {
+            "text": "Comp Exempt",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0432",
+          "ticketCode": null,
+          "hoCode": "A000000516"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0437",
+          "description": {
+            "text": "Re-Admit",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0510",
+          "ticketCode": null,
+          "hoCode": "A000000609"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0555",
+          "description": {
+            "text": "Voucher Exempt 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0581",
+          "ticketCode": null,
+          "hoCode": "A000000687"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0643",
+          "description": {
+            "text": "Vitality Admission + 3D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0692",
+          "ticketCode": null,
+          "hoCode": "A000000806"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0647",
+          "description": {
+            "text": "3 Mobile 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0698",
+          "ticketCode": null,
+          "hoCode": "A000000812"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0695",
+          "description": {
+            "text": "Voucher Adult G3 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0748",
+          "ticketCode": null,
+          "hoCode": "A000000861"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0712",
+          "description": {
+            "text": "Voucher Premium",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0752",
+          "ticketCode": null,
+          "hoCode": "A000000865"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0734",
+          "description": {
+            "text": "Voucher Adult G2 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0857",
+          "ticketCode": null,
+          "hoCode": "A000000969"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0747",
+          "description": {
+            "text": "Red Unlimited WE STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0787",
+          "ticketCode": null,
+          "hoCode": "A000000899"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0748",
+          "description": {
+            "text": "Red Unlimited DIA STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0788",
+          "ticketCode": null,
+          "hoCode": "A000000900"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0749",
+          "description": {
+            "text": "Red Unlimited GOL STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0789",
+          "ticketCode": null,
+          "hoCode": "A000000901"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0750",
+          "description": {
+            "text": "Red Unlimited SIL STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0790",
+          "ticketCode": null,
+          "hoCode": "A000000902"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0751",
+          "description": {
+            "text": "Red Unlimited IRE STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0791",
+          "ticketCode": null,
+          "hoCode": "A000000903"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0777",
+          "description": {
+            "text": "Pre Unlimited WE STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0822",
+          "ticketCode": null,
+          "hoCode": "A000000934"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0778",
+          "description": {
+            "text": "Pre Unlimited DIA STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0823",
+          "ticketCode": null,
+          "hoCode": "A000000935"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0779",
+          "description": {
+            "text": "Pre Unlimited GOL STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0824",
+          "ticketCode": null,
+          "hoCode": "A000000936"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0780",
+          "description": {
+            "text": "Pre Unlimited SIL STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0825",
+          "ticketCode": null,
+          "hoCode": "A000000937"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0781",
+          "description": {
+            "text": "Pre Unlimited IRE STD",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": true,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0826",
+          "ticketCode": null,
+          "hoCode": "A000000938"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0811",
+          "description": {
+            "text": "Marketing Comp 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0877",
+          "ticketCode": null,
+          "hoCode": "A000000989"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0818",
+          "description": {
+            "text": "Marketing Comp UNL 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0884",
+          "ticketCode": null,
+          "hoCode": "A000000996"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0832",
+          "description": {
+            "text": "40% PROMO ONLINE",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0898",
+          "ticketCode": null,
+          "hoCode": "A000001010"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0905",
+          "description": {
+            "text": "Angel Voucher",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0976",
+          "ticketCode": null,
+          "hoCode": "A000001088"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0917",
+          "description": {
+            "text": "Voucher B2B 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "0987",
+          "ticketCode": null,
+          "hoCode": "A000001099"
+        },
+        {
+          "type": "Normal",
+          "id": "030-0978",
+          "description": {
+            "text": "Bounceback C",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": null,
+          "ticketCode": null,
+          "hoCode": null
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-0979",
+          "description": {
+            "text": "2 for £10",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1051",
+          "ticketCode": null,
+          "hoCode": "A000001162"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-1004",
+          "description": {
+            "text": "2 for £12",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1080",
+          "ticketCode": null,
+          "hoCode": "A000001190"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1023",
+          "description": {
+            "text": "Mar24 C",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": null,
+          "ticketCode": null,
+          "hoCode": null
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-1023",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-1024",
+          "description": {
+            "text": "Marketing 2 For",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1099",
+          "ticketCode": null,
+          "hoCode": "A000001209"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-1023",
+              "quantity": 4
+            }
+          ],
+          "items": [],
+          "id": "030-1035",
+          "description": {
+            "text": "Marketing 4 For",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1111",
+          "ticketCode": null,
+          "hoCode": "A000001221"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 4
+            }
+          ],
+          "items": [],
+          "id": "030-1041",
+          "description": {
+            "text": "Marketing 4 For £20",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1117",
+          "ticketCode": null,
+          "hoCode": "A000001227"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-1059",
+          "description": {
+            "text": "2 for £8",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1123",
+          "ticketCode": null,
+          "hoCode": "A000001233"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-1060",
+          "description": {
+            "text": "2 for £13",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1124",
+          "ticketCode": null,
+          "hoCode": "A000001234"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1079",
+          "description": {
+            "text": "3 Mobile 2D x2",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1147",
+          "ticketCode": null,
+          "hoCode": "A000001257"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 4
+            }
+          ],
+          "items": [],
+          "id": "030-1085",
+          "description": {
+            "text": "4 for £28",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1154",
+          "ticketCode": null,
+          "hoCode": "A000001263"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-0978",
+              "quantity": 2
+            }
+          ],
+          "items": [],
+          "id": "030-1091",
+          "description": {
+            "text": "2 for £14",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1160",
+          "ticketCode": null,
+          "hoCode": "A000001269"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-1023",
+              "quantity": 4
+            }
+          ],
+          "items": [],
+          "id": "030-1144",
+          "description": {
+            "text": "Marketing 4 For £25",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1181",
+          "ticketCode": null,
+          "hoCode": "A000001289"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1149",
+          "description": {
+            "text": "Marketing £5",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1186",
+          "ticketCode": null,
+          "hoCode": "A000001294"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1156",
+          "description": {
+            "text": "Mark 4c",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": null,
+          "ticketCode": null,
+          "hoCode": null
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-1156",
+              "quantity": 4
+            }
+          ],
+          "items": [],
+          "id": "030-1157",
+          "description": {
+            "text": "Marketing 4 for £25 B",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1197",
+          "ticketCode": null,
+          "hoCode": "A000001305"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1177",
+          "description": {
+            "text": "Tesco £5",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1217",
+          "ticketCode": null,
+          "hoCode": "A000001325"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1183",
+          "description": {
+            "text": "Three £5",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1223",
+          "ticketCode": null,
+          "hoCode": "A000001331"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1190",
+          "description": {
+            "text": "THREE £5Ticket 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1230",
+          "ticketCode": null,
+          "hoCode": "A000001338"
+        },
+        {
+          "type": "Package",
+          "tickets": [
+            {
+              "ticketTypeId": "030-1183",
+              "quantity": 2
+            },
+            {
+              "ticketTypeId": "030-1190",
+              "quantity": 1
+            }
+          ],
+          "items": [],
+          "id": "030-1195",
+          "description": {
+            "text": "Three 3 for £10",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1235",
+          "ticketCode": null,
+          "hoCode": "A000001343"
+        },
+        {
+          "type": "Normal",
+          "id": "030-1205",
+          "description": {
+            "text": "Marketing Comp 2D",
+            "translations": []
+          },
+          "longDescription": null,
+          "areaCategoryId": "030-0000000001",
+          "isRestrictedToMembers": false,
+          "displayPriority": 0,
+          "isChildTicket": false,
+          "hopk": "1245",
+          "ticketCode": null,
+          "hoCode": "A000001353"
+        }
+      ],
+      "items": [],
+      "discounts": [
+        {
+          "id": "030-0000000269",
+          "name": {
+            "text": "MyCineworld+ Ticket Discount",
+            "translations": []
+          },
+          "restriction": "MemberReward",
+          "restrictions": [
+            "MemberReward"
+          ],
+          "rewardIds": [],
+          "voucherTypeCodes": null,
+          "expiresAt": "2030-04-09T00:00:00+01:00"
+        }
+      ]
+    }
+  }
+}
