@@ -1,0 +1,33 @@
+{
+  "business_date": "2026-12-06",
+  "generated_at": "2026-12-06T16:33:26.717874+00:00",
+  "unique_screenings": 63,
+  "price_records_available": 58,
+  "screenings_with_standard_adult_price": 58,
+  "screenings_without_standard_adult_price": 5,
+  "important_note": "Sold-status seats are observed seat-map statuses, not verified paid transactions. Adult-price totals are indicative proxies, not confirmed box-office revenue.",
+  "films": {
+    "Maatrubhumi": {
+      "screenings": 46,
+      "sold_status_seats": 606,
+      "available_seats": 6944,
+      "house_seats": 185,
+      "broken_seats": 145,
+      "observed_occupancy_percent": 8.03,
+      "screenings_with_adult_price": 44,
+      "screenings_without_adult_price": 2,
+      "adult_price_gross_proxy_gbp": 6703.38
+    },
+    "Eetha": {
+      "screenings": 17,
+      "sold_status_seats": 561,
+      "available_seats": 2453,
+      "house_seats": 86,
+      "broken_seats": 35,
+      "observed_occupancy_percent": 18.61,
+      "screenings_with_adult_price": 14,
+      "screenings_without_adult_price": 3,
+      "adult_price_gross_proxy_gbp": 5025.43
+    }
+  }
+}
