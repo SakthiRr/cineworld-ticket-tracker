@@ -1,0 +1,49 @@
+
+name: Cineworld - Ticket Price Probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  price-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install beautifulsoup4 curl_cffi
+
+      - name: Run ticket price probe
+        run: |
+          python cineworld_price_probe.py
+
+      - name: Save pricing response
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pricing/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Cineworld ticket price probe"
+            git push
+          fi
+
+      - name: Upload pricing response
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineworld-ticket-price-probe
+          path: data/pricing/
+          if-no-files-found: ignore
