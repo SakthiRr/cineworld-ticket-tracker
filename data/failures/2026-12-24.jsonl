@@ -3,3 +3,4 @@
 {"failed_at": "2026-12-14T21:19:41.392156+00:00", "cinema": "Shrewsbury", "film": "King (Hindi)", "showtime_id": "033-160112", "reason": "Request failed after retries"}
 {"failed_at": "2026-12-16T09:19:38.605139+00:00", "cinema": "Wakefield", "film": "King (Hindi)", "showtime_id": "021-184487", "reason": "Request failed after retries"}
 {"failed_at": "2026-12-16T21:33:49.626535+00:00", "cinema": "Basildon", "film": "King (Hindi)", "showtime_id": "100-236680", "reason": "Request failed after retries"}
+{"failed_at": "2026-12-18T05:39:56.758748+00:00", "cinema": "Wakefield", "film": "King (Hindi)", "showtime_id": "021-184487", "reason": "Request failed after retries"}
